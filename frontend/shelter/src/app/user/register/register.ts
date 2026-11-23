@@ -47,8 +47,22 @@ export class Register {
 
         // Tiene que ser valido y tienen que coincidir las contraseñas
         if (!this.formRegister.valid) {
-            this.errorMessage.set("Hay campos que no son validos en el formulario");
-            return;
+
+            if (this.formRegister.get("email")?.invalid) {
+                this.errorMessage.set("El email tiene un formáto inválido");
+                return;
+            }
+
+            if (this.formRegister.get("username")?.invalid) {
+                this.errorMessage.set("El nombre de usuario no es correcto");
+                return;
+            }
+            
+            if (this.formRegister.get("password")?.invalid) {
+                this.errorMessage.set("La contraseña no tiene la lóngitud esperada");
+                return;
+            }
+
         }
         if (!this.passwordMatches()) {
             this.errorMessage.set("Las contraseñas no coinciden");
