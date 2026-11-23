@@ -15,7 +15,8 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.david.shelter.dto.PetDTO;
+import com.david.shelter.dto.in.PetRequest;
+import com.david.shelter.dto.out.PetResponse;
 import com.david.shelter.model.enums.Province;
 import com.david.shelter.service.PetService;
 import jakarta.validation.Valid;
@@ -34,9 +35,9 @@ public class PetController {
     @PreAuthorize ("isAuthenticated()")
     // Quiero que el front me envie un FormData con un campo por cada atributo, y en la misma peticion, puede añadir un campo con la imagen, eso es lo que
     // caputra el @RequestPart, el campo del FromData en el que viene la imagen
-    public ResponseEntity<PetDTO> createPet(@Valid @ModelAttribute PetDTO dto, @RequestPart (name = "image", required = false) MultipartFile image) {
+    public ResponseEntity<PetResponse> createPet(@Valid @ModelAttribute PetRequest request, @RequestPart (name = "image", required = false) MultipartFile image) {
 
-        PetDTO body = petService.createPet(dto, image);
+        PetResponse body = petService.createPet(request, image);
         return new ResponseEntity<>(body,HttpStatus.OK);
     }
 
@@ -44,24 +45,24 @@ public class PetController {
     // Para obtener una lista por provincia
     @GetMapping ("province/{province}")
     // El @PathVariable captura la variable de la URL que metimos arriba entre corchetes
-    public ResponseEntity<List<PetDTO>> getPetsByProvince(@PathVariable Province province) {
+    public ResponseEntity<List<PetResponse>> getPetsByProvince(@PathVariable Province province) {
 
-        List<PetDTO> body = petService.findByProvince(province);
+        List<PetResponse> body = petService.findByProvince(province);
         return new ResponseEntity<>(body,HttpStatus.OK);
     }
 
     // Para obtener informacion de uno por id
     @GetMapping ("/id/{id}")
-    public ResponseEntity<PetDTO> getPetById(@PathVariable Long id) {
+    public ResponseEntity<PetResponse> getPetById(@PathVariable Long id) {
 
-        PetDTO body = petService.getPetById(id);
+        PetResponse body = petService.getPetById(id);
         return new ResponseEntity<>(body,HttpStatus.OK);
     }
 
     @GetMapping("/list")
-    public ResponseEntity<List<PetDTO>> getAll() {
+    public ResponseEntity<List<PetResponse>> getAll() {
         
-        List<PetDTO> body = petService.findAll();
+        List<PetResponse> body = petService.findAll();
         return new ResponseEntity<>(body,HttpStatus.OK);
     }
     
@@ -78,9 +79,9 @@ public class PetController {
     // Para modificar los datos de la mascota
     @PreAuthorize ("isAuthenticated()")
     @PutMapping ("update")
-    public ResponseEntity<PetDTO> update(@Valid @ModelAttribute PetDTO dto, @RequestPart(name = "image", required = false) MultipartFile image) {
+    public ResponseEntity<PetResponse> update(@Valid @ModelAttribute PetRequest dto, @RequestPart(name = "image", required = false) MultipartFile image) {
 
-        PetDTO body = petService.updatePet(dto, image);
+        PetResponse body = petService.updatePet(dto, image);
         return ResponseEntity.ok(body);
     }
 

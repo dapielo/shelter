@@ -1,4 +1,4 @@
-package com.david.shelter.dto;
+package com.david.shelter.config;
 
 import com.david.shelter.model.enums.Role;
 

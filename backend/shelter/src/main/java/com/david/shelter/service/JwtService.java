@@ -6,7 +6,8 @@ import java.util.Date;
 import com.david.shelter.model.enums.Role;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import com.david.shelter.dto.AuthenticationDTO;
+
+import com.david.shelter.config.AuthenticationDTO;
 import com.david.shelter.exception.InvalidTokenException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;

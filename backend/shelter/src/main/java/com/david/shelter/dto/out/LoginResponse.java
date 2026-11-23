@@ -1,6 +1,6 @@
-package com.david.shelter.dto;
+package com.david.shelter.dto.out;
 
-public record LoginResponseDTO(
+public record LoginResponse(
     Long id,
     String username,
     String email,

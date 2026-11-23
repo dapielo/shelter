@@ -7,7 +7,8 @@ import java.util.Optional;
 import org.springframework.mail.MailException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.david.shelter.dto.AdoptionDTO;
+
+import com.david.shelter.dto.out.AdoptionResponse;
 import com.david.shelter.exception.AdoptionException;
 import com.david.shelter.exception.AdptionAlreadyExistsException;
 import com.david.shelter.exception.PetException;
@@ -35,7 +36,7 @@ public class AdoptionService {
 
     // CREATE 
     @Transactional 
-    public AdoptionDTO initiateAdoption(Long petId) {
+    public AdoptionResponse initiateAdoption(Long petId) {
         
         User user = userService.getUserFromContext();
         Pet pet = petRepository.findById(petId).orElseThrow(() -> new PetException("Mascota con id" + petId + " no econtrada"));
@@ -84,47 +85,47 @@ public class AdoptionService {
         } catch (MailException e) {
             log.warn("Email could not be sent", e);
         }
-        return AdoptionMapper.toDTO(newAdoption,null);
+        return AdoptionMapper.toResponse(newAdoption,null);
     }
 
     // READ (tres casos, el usuario quiere adoptar, el usuario es el que la tiene e historial de adopciones cerradas)
     // Este metodo busca los procesos de adopcion en el que el usuario es el que adopta
-    public List<AdoptionDTO> getAdoptionsByAdopter() {
+    public List<AdoptionResponse> getAdoptionsByAdopter() {
 
         User user = userService.getUserFromContext();
         List<Adoption> adoptions = adoptionRepository.findByAdopter(user);
 
         // Las convertimos a DTO antes de enviar y filtramos por las que estan pendientes
         return adoptions.stream()
-                        .map((adoption) -> AdoptionMapper.toDTO(adoption,adoption.getPet().getFosterHome().getUser().getEmail()))
+                        .map((adoption) -> AdoptionMapper.toResponse(adoption,adoption.getPet().getFosterHome().getUser().getEmail()))
                         .filter(adoption -> adoption.status()==AdoptionStatus.PENDING)
                         .toList();
     }
 
     // Este metodo busca los procesos de adopcion en el que el usuario es el que tiene la mascota de acogida
-    public List<AdoptionDTO> getAdoptionsByOwner() {
+    public List<AdoptionResponse> getAdoptionsByOwner() {
 
         User user = userService.getUserFromContext();
         List<Adoption> adoptions = adoptionRepository.findByOwner(user);
 
         // Las convertimos a DTO y filtramos por las que estan pendientes
         return adoptions.stream()
-                        .map((adoption) -> AdoptionMapper.toDTO(adoption, adoption.getAdopter().getEmail()))
+                        .map((adoption) -> AdoptionMapper.toResponse(adoption, adoption.getAdopter().getEmail()))
                         .filter(adoption -> adoption.status() == AdoptionStatus.PENDING)
                         .toList();
     }
 
     // Este metodo busca las que estan cerradas por si implemento un historial, tanto si es acogedor como adoptante
-    public List<AdoptionDTO> getAdoptionsHistory() {
+    public List<AdoptionResponse> getAdoptionsHistory() {
 
         User user = userService.getUserFromContext();
-        List<AdoptionDTO> history = new ArrayList<>();
+        List<AdoptionResponse> history = new ArrayList<>();
 
         history.addAll(adoptionRepository.findByOwner(user).stream()
-                        .map((adoption) -> AdoptionMapper.toDTO(adoption,adoption.getAdopter().getEmail())).toList());
+                        .map((adoption) -> AdoptionMapper.toResponse(adoption,adoption.getAdopter().getEmail())).toList());
 
         history.addAll(adoptionRepository.findByAdopter(user).stream()
-                        .map((adoption) -> AdoptionMapper.toDTO(adoption, adoption.getPet().getFosterHome().getUser().getEmail())).toList());
+                        .map((adoption) -> AdoptionMapper.toResponse(adoption, adoption.getPet().getFosterHome().getUser().getEmail())).toList());
 
         return history.stream()
                         .filter(adoption -> adoption.status() != AdoptionStatus.PENDING)

@@ -11,7 +11,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.david.shelter.dto.AdoptionDTO;
+
+import com.david.shelter.dto.out.AdoptionResponse;
 import com.david.shelter.service.AdoptionService;
 import lombok.RequiredArgsConstructor;
 
@@ -25,9 +26,9 @@ public class AdoptionController {
     // CREATE 
     @PreAuthorize ("isAuthenticated()")
     @PostMapping ("/initiate/{petId}")
-    public ResponseEntity<AdoptionDTO> initiateAdoption(@PathVariable Long petId) {
+    public ResponseEntity<AdoptionResponse> initiateAdoption(@PathVariable Long petId) {
 
-        AdoptionDTO body = adoptionService.initiateAdoption(petId);
+        AdoptionResponse body = adoptionService.initiateAdoption(petId);
         return new ResponseEntity<>(body,HttpStatus.OK);
     }
 
@@ -35,27 +36,27 @@ public class AdoptionController {
     // Lsita de adopciones en las que el usuario es el que quiere adoptar
     @PreAuthorize ("isAuthenticated()")
     @GetMapping ("/asAdopter") 
-    public ResponseEntity<List<AdoptionDTO>> getAdoptionsAsAdopter() {
+    public ResponseEntity<List<AdoptionResponse>> getAdoptionsAsAdopter() {
 
-        List<AdoptionDTO> body = adoptionService.getAdoptionsByAdopter();
+        List<AdoptionResponse> body = adoptionService.getAdoptionsByAdopter();
         return new ResponseEntity<>(body,HttpStatus.OK);
     }
 
     // Lista de adopciones en las que el usuario es el que tiene al animal de acogida
     @PreAuthorize ("isAuthenticated()")
     @GetMapping ("/asOwner")
-    public ResponseEntity<List<AdoptionDTO>> getAdoptionsAsOwner() {
+    public ResponseEntity<List<AdoptionResponse>> getAdoptionsAsOwner() {
 
-        List<AdoptionDTO> body = adoptionService.getAdoptionsByOwner();
+        List<AdoptionResponse> body = adoptionService.getAdoptionsByOwner();
         return new ResponseEntity<>(body,HttpStatus.OK);
     }
 
     // Lista de adopciones cerradas
     @PreAuthorize ("isAuthenticated()")
     @GetMapping ("/closed")
-    public ResponseEntity<List<AdoptionDTO>> getAdoptionsHistory() {
+    public ResponseEntity<List<AdoptionResponse>> getAdoptionsHistory() {
 
-        List<AdoptionDTO> body = adoptionService.getAdoptionsHistory();
+        List<AdoptionResponse> body = adoptionService.getAdoptionsHistory();
         return new ResponseEntity<>(body,HttpStatus.OK);
     }
 

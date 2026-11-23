@@ -12,7 +12,9 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.david.shelter.dto.FosterHomeDTO;
+
+import com.david.shelter.dto.in.FosterHomeRequest;
+import com.david.shelter.dto.out.FosterHomeResponse;
 import com.david.shelter.service.FosterHomeService;
 
 import jakarta.validation.Valid;
@@ -31,9 +33,9 @@ public class FosterHomeController {
     // Crear una nueva casa de acogida
     @PostMapping("/create")
     @PreAuthorize ("isAuthenticated()")
-    public ResponseEntity<FosterHomeDTO> createFosterHome(@Valid @RequestBody FosterHomeDTO dto) {
+    public ResponseEntity<FosterHomeResponse> createFosterHome(@Valid @RequestBody FosterHomeRequest dto) {
 
-        FosterHomeDTO body = fosterHomeService.createFosterHome(dto);
+        FosterHomeResponse body = fosterHomeService.createFosterHome(dto);
         return new ResponseEntity<>(body,HttpStatus.CREATED);
     }
 
@@ -41,9 +43,9 @@ public class FosterHomeController {
     // Obtener el listado de hogares de acogida con sus respectivas mascotas del usuario
     @GetMapping
     @PreAuthorize ("isAuthenticated()")
-    public ResponseEntity<List<FosterHomeDTO>> getFosterHomesWithPets() {
+    public ResponseEntity<List<FosterHomeResponse>> getFosterHomesWithPets() {
         
-        List<FosterHomeDTO> body = fosterHomeService.findByUserWithPets();
+        List<FosterHomeResponse> body = fosterHomeService.findByUserWithPets();
         return new ResponseEntity<>(body,HttpStatus.OK);
     }
 
@@ -51,9 +53,9 @@ public class FosterHomeController {
     // Modificar los datos de una casa de acogida
     @PutMapping ("/edit")
     @PreAuthorize ("isAuthenticated()")
-    public ResponseEntity<FosterHomeDTO> editFosterHome(@Valid @RequestBody FosterHomeDTO dto) {
+    public ResponseEntity<FosterHomeResponse> editFosterHome(@Valid @RequestBody FosterHomeRequest dto) {
 
-        FosterHomeDTO body = fosterHomeService.updateFosterHome(dto);
+        FosterHomeResponse body = fosterHomeService.updateFosterHome(dto);
         return new ResponseEntity<>(body,HttpStatus.OK);
     }
 

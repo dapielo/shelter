@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { AuthService } from './auth-service';
-import { UserDTO } from './dto/UserDTO';
 import { UserUpdateDTO } from './dto/UserUpdateDTO';
 import { UserSession } from './dto/UserSession';
 import { environment } from '../../environments/environment';
+import { UserDTO } from './dto/UserDTO';
 
 @Injectable({
     providedIn: 'root',

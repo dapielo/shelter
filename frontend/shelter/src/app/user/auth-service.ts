@@ -3,7 +3,7 @@ import { UserSession } from './dto/UserSession';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
-import { UserDTO } from './dto/UserDTO';
+import { RegisterDTO } from './dto/RegisterDTO';
 import { environment } from '../../environments/environment';
 
 @Injectable({
@@ -85,7 +85,7 @@ export class AuthService {
     }
 
     // metodo para registarse 
-    register(user: UserDTO) {
+    register(user: RegisterDTO) {
         // Devuelve un Observable el que se pueden subscribir en la llamada
         return this.http.post<UserSession>(`${this.api}/register`, user);
     }

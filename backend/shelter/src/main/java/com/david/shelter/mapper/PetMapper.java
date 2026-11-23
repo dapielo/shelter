@@ -2,8 +2,8 @@ package com.david.shelter.mapper;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-
-import com.david.shelter.dto.PetDTO;
+import com.david.shelter.dto.in.PetRequest;
+import com.david.shelter.dto.out.PetResponse;
 import com.david.shelter.model.entity.FosterHome;
 import com.david.shelter.model.entity.Pet;
 import com.david.shelter.model.enums.PetStatus;
@@ -11,15 +11,15 @@ import com.david.shelter.model.enums.PetStatus;
 public class PetMapper {
 
     // Para que el mapper no tenga acceso al servicio, es este al llamarlo el que tiene que haber localizado antes el hogar de acogida
-    public static Pet toEntity(PetDTO dto, FosterHome fosterHome) {
+    public static Pet toEntity(PetRequest request, FosterHome fosterHome) {
 
         return new Pet(
             null, 
-            dto.name(), 
-            dto.species(), 
-            dto.breed(), 
-            dto.ageGroup(), 
-            dto.info(), 
+            request.name(), 
+            request.species(), 
+            request.breed(), 
+            request.ageGroup(), 
+            request.info(), 
             LocalDate.now(), 
             fosterHome,
             PetStatus.AVAILABLE,
@@ -27,9 +27,9 @@ public class PetMapper {
         );
     }
 
-    public static PetDTO toDTO(Pet pet, Double[] coordinates, String mapName) {
+    public static PetResponse toResponse(Pet pet, Double[] coordinates, String mapName) {
 
-        return new PetDTO(
+        return new PetResponse(
             pet.getId(), 
             pet.getFosterHome().getUser().getId(),
             pet.getName(), 

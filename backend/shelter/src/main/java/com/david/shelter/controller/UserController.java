@@ -11,9 +11,10 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.david.shelter.dto.LoginResponseDTO;
-import com.david.shelter.dto.UpdateUserDTO;
-import com.david.shelter.dto.UserDTO;
+
+import com.david.shelter.dto.in.UpdateUserRequest;
+import com.david.shelter.dto.out.LoginResponse;
+import com.david.shelter.dto.out.UserResponse;
 import com.david.shelter.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -31,18 +32,18 @@ public class UserController {
     // listado de todos los usuatrios, solo para el admin
     @PreAuthorize ("hasRole('ADMIN')")
     @GetMapping 
-    public ResponseEntity<List<UserDTO>> getUsers() {
+    public ResponseEntity<List<UserResponse>> getUsers() {
 
-        List<UserDTO> body = userService.getUsers();
+        List<UserResponse> body = userService.getUsers();
         return new ResponseEntity<>(body,HttpStatus.OK);
     }
 
     // UPDATE
     @PreAuthorize ("isAuthenticated()")
     @PutMapping ("/update")
-    public ResponseEntity<LoginResponseDTO> updateUser(@Valid @RequestBody UpdateUserDTO dto) {
+    public ResponseEntity<LoginResponse> updateUser(@Valid @RequestBody UpdateUserRequest dto) {
 
-        LoginResponseDTO body = userService.updateUser(dto);
+        LoginResponse body = userService.updateUser(dto);
         return new ResponseEntity<>(body,HttpStatus.OK);
     }
 

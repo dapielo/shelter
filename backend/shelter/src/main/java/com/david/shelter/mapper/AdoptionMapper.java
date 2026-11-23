@@ -1,6 +1,6 @@
 package com.david.shelter.mapper;
 
-import com.david.shelter.dto.AdoptionDTO;
+import com.david.shelter.dto.out.AdoptionResponse;
 import com.david.shelter.model.entity.Adoption;
 import com.david.shelter.model.enums.AdoptionStatus;
 
@@ -9,9 +9,9 @@ import com.david.shelter.model.enums.AdoptionStatus;
 // en el endpoint correspondiente
 public class AdoptionMapper {
 
-    public static AdoptionDTO toDTO(Adoption adoption, String email) {
+    public static AdoptionResponse toResponse(Adoption adoption, String email) {
 
-        return new AdoptionDTO(
+        return new AdoptionResponse(
             adoption.getId(), 
             adoption.getPet().getId(), 
             adoption.getPet().getName(),

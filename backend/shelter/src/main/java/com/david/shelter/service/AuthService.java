@@ -2,9 +2,10 @@ package com.david.shelter.service;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import com.david.shelter.dto.AuthenticationDTO;
-import com.david.shelter.dto.LoginRequestDTO;
-import com.david.shelter.dto.LoginResponseDTO;
+
+import com.david.shelter.config.AuthenticationDTO;
+import com.david.shelter.dto.in.LoginRequest;
+import com.david.shelter.dto.out.LoginResponse;
 import com.david.shelter.exception.LoginException;
 import com.david.shelter.exception.ResourceNotFoundException;
 import com.david.shelter.model.entity.User;
@@ -23,7 +24,7 @@ public class AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public LoginResponseDTO login(LoginRequestDTO login) {
+    public LoginResponse login(LoginRequest login) {
 
         // Buscamos el usuario, si el email es incorrecto lanzamos excepcion
         User user = userRepository.findByEmail(login.email()).orElseThrow(() -> new ResourceNotFoundException("No se ha encontrado un usuario con ese email en el intento de inicio de sesion"));
@@ -42,6 +43,6 @@ public class AuthService {
 
         // le pasamos el objeto auth para que cree el token con el, y lo devolvemos 
         String token = jwtService.generateToken(auth);
-        return new LoginResponseDTO(user.getId(), user.getUsername(), user.getEmail(), token);
+        return new LoginResponse(user.getId(), user.getUsername(), user.getEmail(), token);
     }
 }

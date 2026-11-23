@@ -1,8 +1,8 @@
-package com.david.shelter.dto;
+package com.david.shelter.dto.in;
 
 import jakarta.validation.constraints.NotBlank;
 
-public record UpdateUserDTO(
+public record UpdateUserRequest(
     
     String email,
     String username,

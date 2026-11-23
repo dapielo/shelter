@@ -6,7 +6,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import com.david.shelter.client.MapClient;
 import com.david.shelter.client.dto.MapInfo;
-import com.david.shelter.dto.PetDTO;
+import com.david.shelter.dto.in.PetRequest;
+import com.david.shelter.dto.out.PetResponse;
 import com.david.shelter.exception.PetException;
 import com.david.shelter.exception.ResourceNotFoundException;
 import com.david.shelter.mapper.PetMapper;
@@ -34,18 +35,18 @@ public class PetService {
 
     // CREATE
     @Transactional 
-    public PetDTO createPet(PetDTO dto, MultipartFile image) {
+    public PetResponse createPet(PetRequest request, MultipartFile image) {
 
         // Comprobamos que el nombre no venga vacío
-        if (dto.name() == null || dto.name().isBlank()) {
+        if (request.name() == null || request.name().isBlank()) {
             throw new PetException("No se ha podido registrar la mascota, el nombre es obligatorio");
         }
         // Comprobamos que la especie no venga en blanco
-        if (dto.species() == null) {
+        if (request.species() == null) {
             throw new PetException("No se ha podido registrar la mascota, la especie es obligatoria.");
         }
         // Comprobamos que venga con el id de la casa de acogida
-        if (dto.fosterHomeId() == null) {
+        if (request.fosterHomeId() == null) {
             throw new PetException("No se ha podido crear la mascota, no trae una casa de acogida asignada");
         } 
 
@@ -53,7 +54,7 @@ public class PetService {
         User user = userService.getUserFromContext();
 
         // Recordemos que al tener una relacion N:1 con User, el objeto fosterHome viene por defecto con el atributo user cargado con los datos del usuario
-        FosterHome fosterHome = fosterHomeRepository.findById(dto.fosterHomeId())
+        FosterHome fosterHome = fosterHomeRepository.findById(request.fosterHomeId())
                     .orElseThrow(() -> new ResourceNotFoundException("Error al registrar la mascota, no se ha encontrado una casa de acogida con ese ID"));
 
         if (!fosterHome.isActive()) {
@@ -68,7 +69,7 @@ public class PetService {
 
         // Si llegamos hasta aqui, es que todos los datos son correctos, y podemos reguistrar la mascota, hemos diseñado el mapper de forma 
         // que nos pide el fosterHome (no tiene acceso a la capa de servicios ni de repositorios), asi tampoco nos podemos olvidar de asignalo antes de guardar
-        Pet pet = PetMapper.toEntity(dto, fosterHome);
+        Pet pet = PetMapper.toEntity(request, fosterHome);
         String imagePath = fileService.storeImage(image, user);
         pet.setImagePath(imagePath);
 
@@ -76,7 +77,7 @@ public class PetService {
 
         try {
             Pet saved = petRepository.saveAndFlush(pet);
-            return PetMapper.toDTO(saved, map != null ? map.boundingbox() : null, map != null ? map.display_name() : null);
+            return PetMapper.toResponse(saved, map != null ? map.boundingbox() : null, map != null ? map.display_name() : null);
         } catch (RuntimeException e) {
             // Si hay algun error borramos la imagen para que no quede huerfana
             fileService.deleteImage(imagePath);
@@ -86,32 +87,32 @@ public class PetService {
 
     // READ
     // Cualquiera puede leer la informacion de las mascotas, porque la app permite buscar sin estar registrado.
-    public PetDTO getPetById(Long id) {
+    public PetResponse getPetById(Long id) {
 
         Pet saved = petRepository.findById(id).orElseThrow(() -> new PetException("No existe ninguna mascota con ese id"));
         MapInfo map = mapClient.getGeolocation(saved.getFosterHome().getProvince()).orElse(null);
-        return PetMapper.toDTO(saved, map != null ? map.boundingbox() : null, map != null ? map.display_name() : null);
+        return PetMapper.toResponse(saved, map != null ? map.boundingbox() : null, map != null ? map.display_name() : null);
         
     }
 
     // para obtener las mascotas en una provincia para los filtros de la aplicacion, solo para las disponibles
-    public List<PetDTO> findByProvince(Province province) {
+    public List<PetResponse> findByProvince(Province province) {
         
         MapInfo map = mapClient.getGeolocation(province).orElse(null);
 
         return petRepository.findByFosterHomeProvince(province)
                 .stream()
                 .filter(pet -> pet.getStatus() == PetStatus.AVAILABLE)
-                .map(pet -> PetMapper.toDTO(pet, map != null ? map.boundingbox(): null, map != null ? map.display_name() : null))
+                .map(pet -> PetMapper.toResponse(pet, map != null ? map.boundingbox(): null, map != null ? map.display_name() : null))
                 .toList();
     }
 
     // Devolvemos los 5 que llevan mas tiempo sin adoptar
-    public List<PetDTO> findAll() {
+    public List<PetResponse> findAll() {
         return petRepository.findAll().stream()
                     .map(pet -> {
                         MapInfo map = mapClient.getGeolocation(pet.getFosterHome().getProvince()).orElse(null);
-                        return PetMapper.toDTO(pet, map != null ? map.boundingbox() : null, map != null ? map.display_name() : null);
+                        return PetMapper.toResponse(pet, map != null ? map.boundingbox() : null, map != null ? map.display_name() : null);
                     })
                     .toList();
     }
@@ -120,28 +121,28 @@ public class PetService {
     // igual que con el hogar de acogida, voy a lanzar excepcion si me vienen campos obligaotrios vacíos, creo que es mejor eso que mantener los campos
     // la informacion antigua si me viene vacía, porque en el front puede dar la sensacion de que esta fallando el back si envio un campo vacio que tendría que venir relleno
     @Transactional 
-    public PetDTO updatePet(PetDTO dto, MultipartFile image) {
+    public PetResponse updatePet(PetRequest request, MultipartFile image) {
 
         // Si no se comprueba en findById del repository lanza un error antes de buscar.
-        if (dto.id() == null) {
+        if (request.id() == null) {
             throw new PetException("Hay que indicar el id de la mascota");
         }
 
         // Comrpobamos primero que lso 3 campos obligatorios no vengan vacios.
-        if (dto.name() == null || dto.name().isBlank()) {
+        if (request.name() == null || request.name().isBlank()) {
             throw new PetException("Error al editar la mascota. El campo de nombre no puede venir vacío.");
         }
 
-        if (dto.species() == null) {
+        if (request.species() == null) {
             throw new PetException("Error al editar la mascota. El campo de especie no puede venir vacío.");
         }
 
-        if (dto.fosterHomeId() == null) {
+        if (request.fosterHomeId() == null) {
             throw new PetException("Error al editar la mascota. El campo de casa de acogida no puede venir vacío.");
         }
 
-        Pet pet = petRepository.findById(dto.id())
-                    .orElseThrow(() -> new ResourceNotFoundException("No se ha encontado la mascota con id: " + dto.id()));
+        Pet pet = petRepository.findById(request.id())
+                    .orElseThrow(() -> new ResourceNotFoundException("No se ha encontado la mascota con id: " + request.id()));
 
         User user = userService.getUserFromContext();
         
@@ -153,7 +154,7 @@ public class PetService {
         }
 
         // Vamos a comporobar que el id de casa de acogida que nos envian del front se corresponde con una casa de acogida del usuario que hace la peticion
-        FosterHome newFosterHome = fosterHomeRepository.findById(dto.fosterHomeId())
+        FosterHome newFosterHome = fosterHomeRepository.findById(request.fosterHomeId())
                                     .orElseThrow(() -> new ResourceNotFoundException("No se ha encontrado la casa de acogida nueva al actualizar la informacion de la mascota"));
 
         if (newFosterHome.getUser().getId().longValue() != user.getId().longValue()) {
@@ -164,11 +165,11 @@ public class PetService {
             throw new PetException("No se ha podido actualizar la mascota, esa casa de acogida ha sido eliminada");
         }
 
-        pet.setName(dto.name());
-        pet.setSpecies(dto.species());
-        pet.setBreed(dto.breed());
-        pet.setInfo(dto.info());
-        pet.setAgeGroup(dto.ageGroup());
+        pet.setName(request.name());
+        pet.setSpecies(request.species());
+        pet.setBreed(request.breed());
+        pet.setInfo(request.info());
+        pet.setAgeGroup(request.ageGroup());
         pet.setFosterHome(newFosterHome);
         
         // Extraemos la antigua ruta de la imagen (OJO PUEDE SER NULL)
@@ -193,7 +194,7 @@ public class PetService {
                 fileService.deleteImage(oldImagePath);
             }
 
-            return PetMapper.toDTO(updated, map != null ? map.boundingbox() : null, map != null ? map.display_name() : null);
+            return PetMapper.toResponse(updated, map != null ? map.boundingbox() : null, map != null ? map.display_name() : null);
 
         } catch (RuntimeException e) {
             // Si hay un error borramos la imagen poruqe quedaria huerfana

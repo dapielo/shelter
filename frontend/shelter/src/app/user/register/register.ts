@@ -3,7 +3,7 @@ import { AuthService } from '../../user/auth-service';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UserSession } from '../dto/UserSession';
 import { Router } from '@angular/router';
-import { UserDTO } from '../dto/UserDTO';
+import { RegisterDTO } from '../dto/RegisterDTO';
 
 @Component({
     selector: 'app-register',
@@ -56,7 +56,7 @@ export class Register {
         }
 
         // Construimos el JSON para el body
-        const user: UserDTO = {
+        const user: RegisterDTO = {
             email: this.formRegister.get("email")?.value,
             username: this.formRegister.get("username")?.value,
             password: this.formRegister.get("password")?.value

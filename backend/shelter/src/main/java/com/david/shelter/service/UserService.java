@@ -8,10 +8,12 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.david.shelter.dto.AuthenticationDTO;
-import com.david.shelter.dto.LoginResponseDTO;
-import com.david.shelter.dto.UpdateUserDTO;
-import com.david.shelter.dto.UserDTO;
+
+import com.david.shelter.config.AuthenticationDTO;
+import com.david.shelter.dto.in.UpdateUserRequest;
+import com.david.shelter.dto.in.UserRequest;
+import com.david.shelter.dto.out.LoginResponse;
+import com.david.shelter.dto.out.UserResponse;
 import com.david.shelter.exception.InvalidEmailException;
 import com.david.shelter.exception.PasswordNotMatchingException;
 import com.david.shelter.exception.ResourceNotFoundException;
@@ -39,7 +41,7 @@ public class UserService {
 
     // CREATE
     @Transactional // Esta anotacion permite que este metodo se trate como una transaccion, si un paso falla, toda la operacion falla, se trata como una operacion atómica
-    public UserDTO createUser(UserDTO dto) {
+    public UserResponse createUser(UserRequest dto) {
 
         // Si el nombre de usuario tiene menos de 3 caracteres, o mas de 10, o no empieza por una letra, no es valido
         if(dto.username().length() < 3 || dto.username().length() > 10 || !Character.isLetter(dto.username().charAt(0))) {
@@ -67,7 +69,7 @@ public class UserService {
 
         // Metemos en un bloque try-catch para capturar el IllegalArgumentException y OptimisticLockingFailureException que puede lanzar el .save() y lanzar un error mas significativo
         try {
-            UserDTO saved = UserMapper.toDTO(userRepository.save(newUser));
+            UserResponse saved = UserMapper.toResponse(userRepository.save(newUser));
             return saved;
         } catch (IllegalArgumentException | OptimisticLockingFailureException e) {
             throw new UserException("Algun dato del usuario no es correcto");
@@ -75,12 +77,12 @@ public class UserService {
     }
 
     // READ
-    public UserDTO getByEmail(String email) {
+    public UserResponse getByEmail(String email) {
         
         // JpaRepository devuelve Optionals, y estos tienen un metodo .map() que si el optional no esta vacio, permite pasarle un mapper para hacer la conversion
         // tambien nos permite parale una lambda para que se ejecute si el Optional viene vacio, con el metodo .orElseThrow()
         return userRepository.findByEmail(email)
-                .map(UserMapper::toDTO)
+                .map(UserMapper::toResponse)
                 .orElseThrow(() -> new ResourceNotFoundException("No existe un usuario con ese email"));
     }
 
@@ -92,15 +94,15 @@ public class UserService {
     }
 
     // Obtenemos una lista de usuarios, esto solo lo va a poder usar el administrador
-    public List<UserDTO> getUsers() {
+    public List<UserResponse> getUsers() {
 
-        return userRepository.findAll().stream().map(UserMapper::toDTO).toList();
+        return userRepository.findAll().stream().map(UserMapper::toResponse).toList();
     }
 
     // UPDATE
 
     @Transactional 
-    public LoginResponseDTO updateUser(UpdateUserDTO dto) {
+    public LoginResponse updateUser(UpdateUserRequest dto) {
 
         User user = getUserFromContext();
 
@@ -153,92 +155,9 @@ public class UserService {
 
         userRepository.save(user);
         String token = jwtService.generateToken(new AuthenticationDTO(user.getEmail(), user.getRole()));
-        return new LoginResponseDTO(user.getId(), user.getUsername(), user.getEmail() ,token);
-    }
-/* 
-
-    // este metodo es para cambiar el nombre de usuario, no devuelve nada
-    @Transactional 
-    public void updateUsername(String username){
-
-        User user = getUserFromContext();
-
-        // Si el nombre de usuario tiene menos de 3 caracteres, o mas de 10, o no empieza por una letra, no es valido
-        if(username.length() < 3 || username.length() > 10 || !Character.isLetter(username.charAt(0))) {
-            throw new UserException("El nombre de usuario ha de empezar por al menos una letra y tener entre 3 y 10 caracteres");
-        }
-        
-        // Si no se lanzo una excepcion, cambiamos el nombre
-        user.setUsername(username);
-        
-        try {
-            userRepository.save(user);
-        } catch (IllegalArgumentException e) {
-            throw new UserException("El nombre de usuario no se ha podido cambiar, no es válido");
-        }
+        return new LoginResponse(user.getId(), user.getUsername(), user.getEmail() ,token);
     }
 
-    // Este método es para cambiar la contraseña, recibe un dto con la contraseña vieja, y la nueva escrita dos veces, el usuario lo obtenemos del 
-    // SecurityContextHolder, y el metodo no devuelve nada
-    @Transactional 
-    public void updatePassword(PasswordChangeDTO dto) {
-        
-        String userEmail = SecurityContextHolder.getContext().getAuthentication().getName();
-        User user = userRepository.findByEmail(userEmail)
-                    .orElseThrow(() -> new ResourceNotFoundException("No se ha encontrado el usuario en la peticion de cambio de contraseña"));
-
-        if (dto.newPassword().length() < 8 || dto.newPassword().length() > 20) {
-            throw new UserException("La contraseña tiene que tener entre 8 y 20 caracteres");
-        }
-
-        // Comprobamos que la contraseña nueva y su verificacion coinciden
-        if (!dto.newPassword().equals(dto.newPasswordAgain())){
-            throw new PasswordNotMatchingException("Las contraseña nueva y replica no coinciden");
-        }
-        // Comrpobamos que le contraseña antigua es correcta
-        if (!encoder.matches(dto.oldPassword(), user.getPassword())) {
-            throw new PasswordNotMatchingException("La contraseña antigua no es correcta");
-        }
-
-        String newPasswordEncripted = encoder.encode(dto.newPassword());
-        user.setPassword(newPasswordEncripted);
-        userRepository.save(user);
-    }
-
-    @Transactional 
-    // Devuelve un LoginResponse, poruqe al cambiar el email generamos un nuevo token
-    public LoginResponseDTO updateEmail(EmailChangeDTO dto) {
-
-        User user = getUserFromContext();
-
-        String newEmail = dto.email();
-
-        // Comrpobamos que el email tenga un formato valido
-        if (!Validator.isValidEmail(newEmail)) {
-            throw new UserException("El formato del email no es valido");
-        }
-        
-        // Comprobamos que la contraseña este bien, nos tiene que enviar contraseña para cambiar el email
-        if (!encoder.matches(dto.password(), user.getPassword())) {
-            throw new UserException("La contraseña no es correcta");
-        }
-
-        // Comprobamos que el email no este ya en la base de datos, porque tiene que ser único.
-        if (userRepository.findByEmail(newEmail).isPresent()) {
-            throw new InvalidEmailException("Ya existe un usuario con ese email");
-        }
-
-        // Si todo esta bien, procedemos a cambiar el email, generamos un nuevo token (el anterior dejara de ser valido) y lo devolvemos
-        user.setEmail(newEmail);
-        try {
-            userRepository.saveAndFlush(user);
-            String token = jwtService.generateToken(new AuthenticationDTO(newEmail, user.getRole()));
-            return new LoginResponseDTO(user.getId(),user.getUsername(), token);
-        } catch (RuntimeException e) {
-            throw new UserException("No se ha podido cambiar el email del Usuario");
-        }
-    }
-*/
     // DETELE 
     // Al no ser una aplicacion comercial, si un usuario desea eliminar sus usuario, se respeta su privacidad y se eliminan todos los datos asociados
     @Transactional 

@@ -1,6 +1,9 @@
 package com.david.shelter.service;
 
 import com.david.shelter.controller.FosterHomeController;
+import com.david.shelter.dto.in.FosterHomeRequest;
+import com.david.shelter.dto.out.FosterHomeResponse;
+
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.dao.OptimisticLockingFailureException;
@@ -8,7 +11,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.david.shelter.client.MapClient;
 import com.david.shelter.client.dto.MapInfo;
-import com.david.shelter.dto.FosterHomeDTO;
 import com.david.shelter.exception.FosterHomeException;
 import com.david.shelter.exception.ResourceNotFoundException;
 import com.david.shelter.mapper.FosterHomeMapper;
@@ -37,14 +39,14 @@ public class FosterHomeService {
 
     // CREATE
     @Transactional 
-    public FosterHomeDTO createFosterHome(FosterHomeDTO dto) {
+    public FosterHomeResponse createFosterHome(FosterHomeRequest request) {
 
         // Si el nombre viene vacio o tiene mas de 20 letras se cancela la operacion
-        if (dto.name().length() < 1 || dto.name().length() > 20) {
+        if (request.name().length() < 1 || request.name().length() > 20) {
             throw new FosterHomeException("El nombre de la casas de acogida tiene que tener entre 1 y 20 caracteres");
         }
 
-        FosterHome fosterHome = FosterHomeMapper.toEntity(dto);
+        FosterHome fosterHome = FosterHomeMapper.toEntity(request);
         fosterHome.setActive(true);
         // ponemos el id a null, por si venia algo en el, si nos lo envian un con un valor que existe en la BD se sobreescribiria esa casa de acogida con los datos de esta
         fosterHome.setId(null);
@@ -58,7 +60,7 @@ public class FosterHomeService {
         try {
             FosterHome saved = fosterHomeRepository.save(fosterHome);
             MapInfo map = mapClient.getGeolocation(saved.getProvince()).orElse(null);
-            return FosterHomeMapper.toDTO(saved, map != null ? map.boundingbox() : null, map != null ? map.display_name() : null);
+            return FosterHomeMapper.toResponse(saved, map != null ? map.boundingbox() : null, map != null ? map.display_name() : null);
         // capturamos los errores que puede lanzar el save
         } catch (IllegalArgumentException | OptimisticLockingFailureException e) {
             throw new FosterHomeException("No se ha podido registrar la casa de acogida, algún dato era incorrecto");
@@ -66,7 +68,7 @@ public class FosterHomeService {
     }
 
     // READ
-    public List<FosterHomeDTO> findByUserWithPets() {
+    public List<FosterHomeResponse> findByUserWithPets() {
 
         User user = userService.getUserFromContext();
         
@@ -75,7 +77,7 @@ public class FosterHomeService {
             .stream()
             .map(fh -> {
                 MapInfo map = mapClient.getGeolocation(fh.getProvince()).orElse(null);
-                return FosterHomeMapper.toDTO(fh, map != null ? map.boundingbox() : null, map != null ? map.display_name() : null);
+                return FosterHomeMapper.toResponse(fh, map != null ? map.boundingbox() : null, map != null ? map.display_name() : null);
             })
             .toList();
 
@@ -85,9 +87,9 @@ public class FosterHomeService {
     // Forzamos a que se envien los datos obligatorios en la peticion, otra forma de hacerlo podria ser que si el dto trae uno de los campos
     // obligatorios vacío, se conserve el anterior, pero creo que es mejor indicar al front que tiene que enviar los datos obligatorios cubiertos siempre
     @Transactional 
-    public FosterHomeDTO updateFosterHome(FosterHomeDTO dto){
+    public FosterHomeResponse updateFosterHome(FosterHomeRequest request){
 
-        if (dto.id() == null) {
+        if (request.id() == null) {
             throw new ResourceNotFoundException("Hay que indicar el id de la casa de acogida que se quiere actualizar");
         }
 
@@ -95,8 +97,8 @@ public class FosterHomeService {
         User user = userService.getUserFromContext();
 
         // Buscamos la casa de acogida
-        FosterHome fosterHome = fosterHomeRepository.findById(dto.id())
-                                .orElseThrow(() -> new FosterHomeException("Hogar de acogida no encontrado al intentar cambiar sus datos. ID: " + dto.id()));
+        FosterHome fosterHome = fosterHomeRepository.findById(request.id())
+                                .orElseThrow(() -> new FosterHomeException("Hogar de acogida no encontrado al intentar cambiar sus datos. ID: " + request.id()));
 
         if (!fosterHome.isActive()) {
             throw new FosterHomeException("Esa casa de acogida ha sido borrada");
@@ -109,17 +111,17 @@ public class FosterHomeService {
         }
 
         // Si el nombre viene vacio o tiene mas de 20 letras se cancela la operacion
-        if (dto.name().length() < 1 || dto.name().length() > 20) {
+        if (request.name().length() < 1 || request.name().length() > 20) {
             throw new FosterHomeException("El nombre de la casas de acogida tiene que tener entre 1 y 20 caracteres");
         }
         
-        fosterHome.setName(dto.name());
-        fosterHome.setProvince(dto.province());
+        fosterHome.setName(request.name());
+        fosterHome.setProvince(request.province());
   
         try {
             FosterHome saved = fosterHomeRepository.save(fosterHome);
             MapInfo map = mapClient.getGeolocation(saved.getProvince()).orElse(null);
-            return FosterHomeMapper.toDTO(saved, map != null ? map.boundingbox() : null, map != null ? map.display_name() : null);
+            return FosterHomeMapper.toResponse(saved, map != null ? map.boundingbox() : null, map != null ? map.display_name() : null);
         } catch (IllegalArgumentException e) {
             throw new FosterHomeException("Algún dato de la casa de acogida no es válido, no se ha podido cambiar");
         }
