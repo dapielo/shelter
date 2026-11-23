@@ -17,7 +17,7 @@ export class Register {
     errorMessage = signal<string>('');
     router = inject(Router)
 
-    formRegister: FormGroup = new FormGroup({
+    formRegister = new FormGroup({
 
         email: new FormControl('', [
             Validators.email,
@@ -25,7 +25,6 @@ export class Register {
         ]),
 
         username: new FormControl('', [
-            Validators.minLength(1),
             Validators.maxLength(20),
             Validators.required
         ]),
@@ -48,32 +47,39 @@ export class Register {
         // Tiene que ser valido y tienen que coincidir las contraseñas
         if (!this.formRegister.valid) {
 
-            if (this.formRegister.get("email")?.invalid) {
-                this.errorMessage.set("El email tiene un formáto inválido");
+            if (this.formRegister.controls.email.invalid) {
+                this.errorMessage.set("El email tiene un formato inválido");
                 return;
             }
 
-            if (this.formRegister.get("username")?.invalid) {
+            if (this.formRegister.controls.username.invalid) {
                 this.errorMessage.set("El nombre de usuario no es correcto");
                 return;
             }
             
-            if (this.formRegister.get("password")?.invalid) {
-                this.errorMessage.set("La contraseña no tiene la lóngitud esperada");
+            if (this.formRegister.controls.password.invalid) {
+                this.errorMessage.set("La contraseña no tiene la longitud esperada");
                 return;
             }
 
+            return;
         }
+
         if (!this.passwordMatches()) {
             this.errorMessage.set("Las contraseñas no coinciden");
             return;
         }
 
+        if (this.formRegister.controls.username.value?.trim().length === 0){
+            this.errorMessage.set("El nombre de usuario no puede estar vacío");
+            return;
+        }
+
         // Construimos el JSON para el body
         const user: RegisterDTO = {
-            email: this.formRegister.get("email")?.value,
-            username: this.formRegister.get("username")?.value,
-            password: this.formRegister.get("password")?.value
+            email: this.formRegister.controls.email.value!,
+            username: this.formRegister.controls.username.value!,
+            password: this.formRegister.controls.password.value!
         }
 
         // nos subscribimos a la peticion, si sale bien guardamos la sesion, si sale mal imprimimos error
