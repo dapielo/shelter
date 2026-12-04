@@ -1,0 +1,11 @@
+/* Sticky footer: el contenedor mide como minimo el alto de la pantalla y el main ocupa el espacio sobrante,
+   asi el footer siempre queda abajo aunque la pagina sea corta */
+:host {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}

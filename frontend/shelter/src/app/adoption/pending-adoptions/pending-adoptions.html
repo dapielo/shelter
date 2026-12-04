@@ -4,7 +4,9 @@
 } @else {
     <div class="body">
 
-    <div class="errorMessage" [class.visible]="errorMessage()"> {{errorMessage()}} </div>
+    @if (errorMessage()) {
+        <div class="errorMessage visible">{{ errorMessage() }}</div>
+    }
 
     @if (adoptionsAsOwner().length === 0) {
         <h2>Nada que mostrar</h2>

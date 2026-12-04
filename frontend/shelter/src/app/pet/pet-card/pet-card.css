@@ -24,11 +24,18 @@
 }
 .card-image{
     max-width: 35%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-sizing: border-box;
 }
 .card img {
-    margin: 10px;
+    display: block;
     height: 100px;
     width: 150px;
+    max-width: 100%;
     border-radius: 10px;
     /* Esto hacer que si la imagen no entra en su recuado se oculta lo que no entra*/
     object-fit: cover;

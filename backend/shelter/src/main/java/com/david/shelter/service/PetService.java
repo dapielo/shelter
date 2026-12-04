@@ -100,7 +100,7 @@ public class PetService {
 
         Pet saved = petRepository.findById(id).orElseThrow(() -> new PetException("No existe ninguna mascota con ese id"));
         YagoMapInfo map = mapClient.getGeolocation(saved.getFosterHome().getProvince()).orElse(new YagoMapInfo(null, null, null, null, null, null, null));
-        return PetMapper.toResponse(saved, map.lat(), map.lon(), map.municipio());
+        return PetMapper.toResponse(saved, map.lat(), map.lon(), map.nombre());
         
     }
 

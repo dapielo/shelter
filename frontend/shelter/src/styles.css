@@ -7,7 +7,7 @@
 
 :root{
     --text-color: rgb(76, 47, 11);
-    --background-color: rgb(253, 251, 247);
+    --background-color: #fafafa;
     --color-shadow: rgb(158, 143, 117);
     --color-outline: rgb(146, 119, 101);
     --color-input-outline: rgb(182, 172, 150);
@@ -40,7 +40,10 @@ body{
 }
 .button {
     height: 40px;
-    width: 120px;
+    min-width: 120px;
+    padding-inline: 12px;
+    font-size: 1rem;
+    white-space: nowrap;
     border-radius: 5px;
     border:1px solid var(--color-shadow);
 }

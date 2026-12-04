@@ -19,10 +19,9 @@
     display: flex;
     justify-self: center;
     margin-top: 10px;
-    background-color: var(--color-background);
     padding: 10px 120px 40px 120px;
     font-size: 1.2rem;
-    animation: dissapear 3s forwards;
+    border: 1px solid var(--color-outline);
     border-radius: 10px;
 }
 .form {

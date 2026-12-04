@@ -29,6 +29,25 @@ export class AuthService {
     public username = computed(() => this.userSession()?.username ?? null);
     public userId = computed(() => this.userSession()?.id ?? null);
 
+    constructor() {
+        // El evento storage salta en el resto de pestañas (no en la que hace el cambio) cuando se modifica el localStorage,
+        // asi sincronizamos el login/logout entre pestañas
+        window.addEventListener('storage', (event) => {
+            if (event.key !== 'userSession') {
+                return;
+            }
+
+            if (event.newValue === null) {
+                // Se ha cerrado sesion en otra pestaña
+                this.userSession.set(null);
+                this.router.navigate(['/']);
+            } else {
+                // Se ha iniciado sesion (o cambiado de usuario) en otra pestaña
+                this.userSession.set(this.loadUser());
+            }
+        });
+    }
+
     // Devuelve las cabeceras de autenticacion para insertar en las peticiones que la necesitan
     getHeaders(): HttpHeaders {
         const token = this.token();

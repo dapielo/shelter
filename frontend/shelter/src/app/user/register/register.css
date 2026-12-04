@@ -21,11 +21,9 @@
     display: flex;
     justify-self: center;
     margin-top: 20px;
-    background-color: var(--color-background);
-    box-shadow: 0 0 1px var(--color-shadow);
     padding: 40px 120px;
     font-size: 1.2rem;
-    animation: dissapear 3s forwards;
+    border: 1px solid var(--color-outline);
     border-radius:10px;
 }
 .form {
