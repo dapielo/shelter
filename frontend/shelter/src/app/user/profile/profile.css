@@ -37,3 +37,9 @@ h1 {
     display: flex;
     gap: 20px;
 }
+.apikey-field{
+    display: none;
+}
+.apikey-field.visible{
+    display: inline;
+}

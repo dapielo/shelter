@@ -15,9 +15,7 @@ public record PetResponse(
     String registeredAt,
     Long fosterHomeId,
     PetStatus status,
-    String imagePath,
-    Double[] coordinates,
-    String mapName
+    String imagePath
 ) {
 
 }

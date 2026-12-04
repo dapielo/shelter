@@ -3,6 +3,7 @@ package com.david.shelter.mapper;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import com.david.shelter.dto.in.PetRequest;
+import com.david.shelter.dto.out.PetDetailResponse;
 import com.david.shelter.dto.out.PetResponse;
 import com.david.shelter.model.entity.FosterHome;
 import com.david.shelter.model.entity.Pet;
@@ -27,7 +28,7 @@ public class PetMapper {
         );
     }
 
-    public static PetResponse toResponse(Pet pet, Double[] coordinates, String mapName) {
+    public static PetResponse toResponse(Pet pet) {
 
         return new PetResponse(
             pet.getId(), 
@@ -40,8 +41,26 @@ public class PetMapper {
             pet.getRegisteredAt().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")), 
             pet.getFosterHome().getId(),
             pet.getStatus(),
+            pet.getImagePath()
+        );
+    }
+
+    public static PetDetailResponse toResponse(Pet pet, Double lat, Double lon, String mapName) {
+
+        return new PetDetailResponse(
+            pet.getId(), 
+            pet.getFosterHome().getUser().getId(),
+            pet.getName(), 
+            pet.getSpecies(), 
+            pet.getBreed(), 
+            pet.getAgeGroup(), 
+            pet.getInfo(), 
+            pet.getRegisteredAt().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")), 
+            pet.getFosterHome().getId(),
+            pet.getStatus(),
             pet.getImagePath(),
-            coordinates, 
+            lat,
+            lon, 
             mapName
         );
     }

@@ -13,7 +13,7 @@ public class YagoMapClient {
 
     private RestClient restClient;
 
-    public YagoMapClient(RestClient restClient) {
+    public YagoMapClient() {
         this.restClient = RestClient.builder()
             .baseUrl("https://cu44cd5pmg.execute-api.eu-south-2.amazonaws.com")
             .defaultHeader(HttpHeaders.ACCEPT, "application/json")
@@ -22,20 +22,29 @@ public class YagoMapClient {
 
     public Optional<YagoMapInfo> getGeolocation(Province province) {
 
-        String normalizedProvince = Transformer.normalizeProvince(province);
-        YagoMapInfo response = restClient
+        try {
+
+            String normalizedProvince = Transformer.normalizeProvince(province);
+            YagoMapInfo[] response = restClient
             .get()
             .uri(uri -> uri
                 .path("/buscar")
-                .queryParam("q", province.toString())
+                .queryParam("q", normalizedProvince)
+                // para meter municipio y usar q para la calle
+                //    .queryParam("municipio", normalizedProvince)
                 .build())
-            .retrieve()
-            .body(YagoMapInfo.class);          
+                .retrieve()
+                .body(YagoMapInfo[].class);          
+                
+                if (response == null || response.length == 0) {
+                    return Optional.empty();
+                } 
+                
+                return Optional.of(response[0]);
 
-        if (response == null) {
-            return Optional.empty();
-        } 
-
-        return Optional.of(response);
+            } catch (Exception e) {
+                
+                return Optional.empty();
+            }
     }
 }

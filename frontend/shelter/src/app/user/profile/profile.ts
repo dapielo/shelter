@@ -18,6 +18,7 @@ export class Profile implements OnInit {
     auth: AuthService = inject(AuthService);
     userService: UserService = inject(UserService);
     router: Router = inject(Router);
+    apikey = signal<string>('');
 
     // No validamos nada excepto la contraseña, porque es el endpoint es un patch, solo enviamos la info que queremos cambiar, la contaseña si, poruqe vamos a pedir 
     // al usuario que envie la contraseña si hace algún cambio para verificar que ha sido el.

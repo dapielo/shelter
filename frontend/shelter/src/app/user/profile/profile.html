@@ -52,5 +52,16 @@
             </div>
         </div>
 
+        <div class="form-row">
+            <div class="buttons">
+                <button type="submit" class="button button-green">Generar clave API</button>
+            </div>
+        </div>
+
+        <div class="form-row" class="apikey-field" [class.visible]="apikey()">
+            <p><strong>Clave de la api (no se volvera a mostrar, puedes resetearla en cualquier momento):</strong></p>
+            <p> {{apikey()}} </p>
+        </div>
+
     </form>
 </div>

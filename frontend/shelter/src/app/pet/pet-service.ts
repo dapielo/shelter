@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { AuthService } from '../user/auth-service';
 import { PetDTO } from './dto/PetDTO';
 import { environment } from '../../environments/environment';
+import { PetDetailDTO } from './dto/PetDetailDTO';
 
 @Injectable({
     providedIn: 'root',
@@ -23,7 +24,7 @@ export class PetService {
 
     public getPet(id: number) {
 
-        return this.http.get<PetDTO>(`${this.api}/id/${id}`);
+        return this.http.get<PetDetailDTO>(`${this.api}/id/${id}`);
     }
 
     public getPetsByProvince(province: string) {

@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.david.shelter.dto.in.PetRequest;
+import com.david.shelter.dto.out.PetDetailResponse;
 import com.david.shelter.dto.out.PetResponse;
 import com.david.shelter.model.enums.Province;
 import com.david.shelter.service.PetService;
@@ -53,9 +54,9 @@ public class PetController {
 
     // Para obtener informacion de uno por id
     @GetMapping ("/id/{id}")
-    public ResponseEntity<PetResponse> getPetById(@PathVariable Long id) {
+    public ResponseEntity<PetDetailResponse> getPetById(@PathVariable Long id) {
 
-        PetResponse body = petService.getPetById(id);
+        PetDetailResponse body = petService.getPetById(id);
         return new ResponseEntity<>(body,HttpStatus.OK);
     }
 

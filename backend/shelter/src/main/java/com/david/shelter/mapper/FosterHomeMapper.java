@@ -23,7 +23,7 @@ public class FosterHomeMapper {
         );
     }
 
-    public static FosterHomeResponse toResponse(FosterHome fosterHome, Double[] coordinates, String mapName) {
+    public static FosterHomeResponse toResponse(FosterHome fosterHome) {
 
         // Tenemos que hacer un mapeo previo del List de mascotas, para convertirlo en una lista de dtos, para luego añadirselo al FosterHome mapeado
         // aprovechamos para filtar las mascotas que ya estan adoptadas, no las borramos para el historial, pero no deberian de salir cuando un usuario
@@ -31,7 +31,7 @@ public class FosterHomeMapper {
         List<PetResponse> petsResponse = fosterHome.getPets()
             .stream()
             .filter(pet -> pet.getStatus() == PetStatus.AVAILABLE)
-            .map(pet -> PetMapper.toResponse(pet,coordinates,mapName))
+            .map(pet -> PetMapper.toResponse(pet))
             .toList();
             
         return new FosterHomeResponse(

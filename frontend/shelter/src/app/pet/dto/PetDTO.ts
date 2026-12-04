@@ -10,6 +10,4 @@ export interface PetDTO {
     fosterHomeId: number
     status?: string,
     imagePath?: string,
-    coordinates: number[],
-    mapName: string
 }

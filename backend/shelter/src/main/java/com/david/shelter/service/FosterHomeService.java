@@ -60,7 +60,7 @@ public class FosterHomeService {
         try {
             FosterHome saved = fosterHomeRepository.save(fosterHome);
             MapInfo map = mapClient.getGeolocation(saved.getProvince()).orElse(null);
-            return FosterHomeMapper.toResponse(saved, map != null ? map.boundingbox() : null, map != null ? map.display_name() : null);
+            return FosterHomeMapper.toResponse(saved);
         // capturamos los errores que puede lanzar el save
         } catch (IllegalArgumentException | OptimisticLockingFailureException e) {
             throw new FosterHomeException("No se ha podido registrar la casa de acogida, algún dato era incorrecto");
@@ -75,10 +75,7 @@ public class FosterHomeService {
         // Devolvemos la lista de coincidencias, mapeandolas antes como DTOs para enviarlas al front
         return fosterHomeRepository.findByUserWithPets(user)
             .stream()
-            .map(fh -> {
-                MapInfo map = mapClient.getGeolocation(fh.getProvince()).orElse(null);
-                return FosterHomeMapper.toResponse(fh, map != null ? map.boundingbox() : null, map != null ? map.display_name() : null);
-            })
+            .map(FosterHomeMapper::toResponse)
             .toList();
 
     }
@@ -121,7 +118,7 @@ public class FosterHomeService {
         try {
             FosterHome saved = fosterHomeRepository.save(fosterHome);
             MapInfo map = mapClient.getGeolocation(saved.getProvince()).orElse(null);
-            return FosterHomeMapper.toResponse(saved, map != null ? map.boundingbox() : null, map != null ? map.display_name() : null);
+            return FosterHomeMapper.toResponse(saved);
         } catch (IllegalArgumentException e) {
             throw new FosterHomeException("Algún dato de la casa de acogida no es válido, no se ha podido cambiar");
         }

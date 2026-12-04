@@ -8,6 +8,7 @@ import { environment } from '../../../environments/environment';
 import { AdoptionService } from '../../adoption/adoption-service';
 import { AuthService } from '../../user/auth-service';
 import { LngLat, LngLatBounds, Map as MapLibre, setWorkerUrl } from 'maplibre-gl';
+import { PetDetailDTO } from '../dto/PetDetailDTO';
 
 // Como usamos vite, nos dice en la documentacion que tenemos que indicar donde esta el worker https://maplibre.org/maplibre-gl-js/docs/#installation
 setWorkerUrl('/maplibre-gl-worker.mjs');
@@ -29,7 +30,7 @@ export class PetInfo implements OnInit, OnDestroy {
     // input es el que se usa para recibir parametros desde el padre, pero en este caso recibimos el :id de la ruta (tienen que coincidir en nombre)
     // recordar que es un signal, se llama como funncion ()
     id = input.required<string>();
-    pet = signal<PetDTO | null>(null);
+    pet = signal<PetDetailDTO | null>(null);
     petFormatted = computed(() => {
         return {
             ...this.pet(),
@@ -63,6 +64,16 @@ export class PetInfo implements OnInit, OnDestroy {
         effect(() => {
             const pet = this.pet();
 
+            if (pet?.lat && pet.lon) {
+
+                this.map = new MapLibre({
+                    container: 'map',
+                    style: 'https://tiles.openfreemap.org/styles/liberty',
+                    center: [pet!.lon, pet!.lat],
+                    zoom: 8,
+                })
+            }
+/** 
             if (pet?.coordinates) {
 
                 const southWest = new LngLat(this.pet()!.coordinates[2], this.pet()!.coordinates[0]);
@@ -74,7 +85,8 @@ export class PetInfo implements OnInit, OnDestroy {
                     bounds: new LngLatBounds(southWest, northEast)
                 });
             }
-        })
+*/
+        });
     }
 
     initiateAdoption() {
