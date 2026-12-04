@@ -1,11 +1,11 @@
 :host {
     /* --color-nav-hover: rgb(249, 240, 218); */
-    --color-nav-hover: rgb(248, 221, 194);
+    --color-nav-hover: rgb(86, 86, 86);
     --gris: rgb(64, 64, 64);
     /* --color-nav: rgb(255, 255, 255); */
-    --color-nav: rgb(252, 242, 233);
-    --color-text: rgb(76, 47, 11);
-    --color-nav-shadow: rgb(217, 186, 154);
+    --color-nav: #313131;
+    --color-text: white;
+    --color-nav-shadow: rgba(0, 0, 0, 0.5);
     --color-nav-element-border: rgb(58, 80, 56);
     font-family: Arial, sans-serif;
     font-size: 1rem;
@@ -22,7 +22,7 @@
     box-shadow: 0px 0px 2px var(--color-nav-shadow);
     justify-content: space-between;
     align-items: center;
-    height: 50px;
+    height: 60px;
     width: 99%;
     justify-self: center;
     border-radius: 10px;
@@ -51,6 +51,8 @@
 }
 .navbar-bar img {
     max-width: 40px;
+    /* Convierte el logo en blanco: brightness(0) lo pasa a negro e invert(1) lo invierte a blanco */
+    filter: brightness(0) invert(1);
 }
 .user-bar {
     display: flex;
@@ -60,23 +62,40 @@
     margin-right: 40px;
     width: 200px;
 }
-.user-bar img {
-    height: 40px;
-    width: 40px;
-    padding: 5px;
-    cursor: pointer;
-    transition: 800ms;
-}
-.user-bar img:hover {
-    background-color: var(--color-nav-hover);
-    border-radius: 5px;
-}
-.user-bar a {
+.icon {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 500ms;
+}
+.icon img {
+    height: 30px;
+    width: 30px;
+    /* Convierte el icono en blanco */
+    filter: brightness(0) invert(1);
+    transition: filter 500ms;
+}
+/* En hover el contenedor se pone blanco y el icono pasa a negro (invert de 1 a 0) para hacer contraste */
+.icon:hover {
+    background-color: white;
+}
+.icon:hover img {
+    filter: brightness(0) invert(0);
 }
 .session {
     margin-left: 30px;
     min-width: 150px;
+}
+
+/* Perfil al navegar con tabulador: en blanco para que se vea sobre el fondo oscuro */
+.navbar a:focus,
+.navbar button:focus {
+    outline: 1px solid white;
 }
 
 @media (max-width:990px) {

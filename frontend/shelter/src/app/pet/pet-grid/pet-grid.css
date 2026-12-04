@@ -1,5 +1,5 @@
 :host {
-    --color-background: rgb(252, 251, 247);
+    --color-background: #fafafa;
 }
 .grid {
     margin-inline: auto;

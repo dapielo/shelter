@@ -6,21 +6,25 @@ h1 {
 .form {
     margin-inline: auto;
     padding: 30px 60px;
-    width: fit-content;
+    width: 100%;
+    max-width: 800px;
     border: 1px solid var(--color-shadow);
     border-radius: 10px;
 }
 .form-row {
     display: flex;
-    justify-self: center;
     flex-direction: row;
-    column-gap: 70px;
-    margin: 40px 10px;
+    column-gap: 30px;
+    margin: 20px 0;
+}
+.form-row.half {
+    width: 50%;
+    justify-self: center;
 }
 .row-item {
     display: flex;
     flex-direction: column;
-    width: 300px;
+    flex: 1;
     row-gap: 10px;
 }
 .form-row span {
@@ -29,6 +33,7 @@ h1 {
 }
 .form input {
     height: 25px;
+    width: 100%;
     border: 1px solid var(--color-shadow);
     border-radius: 5px;
 }
@@ -41,5 +46,33 @@ h1 {
     display: none;
 }
 .apikey-field.visible{
-    display: inline;
+    display: block;
+}
+
+@media (max-width: 1000px) {
+
+    .form {
+        width: 90%;
+        padding: 20px;
+
+    }
+}
+
+@media (max-width: 700px) {
+
+    .form-row {
+        flex-direction: column;
+        row-gap: 20px;
+    }
+
+    .form input {
+        width: 70%;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .form input {
+        width: 100%;
+    }    
 }

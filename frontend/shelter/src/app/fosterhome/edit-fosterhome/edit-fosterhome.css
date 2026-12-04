@@ -23,6 +23,7 @@ label {
 input, select {
     height: 25px;
     width: 250px;
+    max-width: 100%;
     font-size: 1rem;
     padding: 0 auto;
     margin:0 auto;

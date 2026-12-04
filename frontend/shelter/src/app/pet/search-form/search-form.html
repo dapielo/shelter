@@ -1,9 +1,10 @@
 <h1>BUSCADOR DE MASCOTAS</h1>
 
+@if (errorMessage()) {
+    <div class="errorMessage visible">{{ errorMessage() }}</div>
+}
 
 <div class="form">
-
-    <div class="errorMessage" [class.visible]="errorMessage()"> {{errorMessage()}} </div>
 
     <form action="" [formGroup]="searchForm" (submit)="onSubmit()">
 

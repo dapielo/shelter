@@ -1,5 +1,7 @@
 :host {
-    --background-color: rgb(252, 251, 247);
+    --background-color: #fafafa;
+    display: block;
+    height: 100%;
 }
 .card {
     border: 1px solid var(--color-outline);
@@ -9,6 +11,7 @@
     text-align: left;
     background-color: var(--background-color);
     min-height: 100px;
+    height: 100%;
     gap:30px;
 }
 .card:hover {
@@ -40,4 +43,19 @@
     /* Esto hacer que si la imagen no entra en su recuado se oculta lo que no entra*/
     object-fit: cover;
     object-position: center;
+}
+
+@media (max-width:800px) {
+
+    .card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 5px
+    }
+
+    .card-image, .card-info {
+        max-width: 100%;
+        align-items: center;
+    }
 }

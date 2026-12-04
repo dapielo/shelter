@@ -15,7 +15,7 @@
     color: black;
 }
 .header-data {
-    color: rgb(158, 130, 90);
+    color: var(--text-grey);
 }
 .card-item {
     display: flex;
@@ -55,4 +55,20 @@
     border:1px solid var(--color-shadow);
 }
 
+@media (max-width: 800px) {
+
+    .item-pet {
+        width: 100%;
+    }
+
+    .card-item{
+        flex-direction: column;
+    }
+
+    .item-buttons {
+        flex-direction: row;
+        margin: 10px 0px;
+    }
+
+}
 
