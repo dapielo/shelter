@@ -16,7 +16,7 @@
     object-position: center;
 }
 .pet-name{
-    margin: 40px 0;
+    margin: 20px 0px;
 }
 .pet-name h1 {
     text-align: center;
@@ -26,24 +26,23 @@
     border: 1px solid var(--color-shadow);
     padding: 20px;
     border-radius: 10px;
-    /* border-box: el width y el max-width incluyen padding y borde, asi mide 800 como la foto
-       y en movil no se pasa del 100% (con content-box media 100% + 40px de padding y se salia) */
     box-sizing: border-box;
-    width: 800px;
-    max-width: 100%;
+    max-width: 800px;
+    width: 100%;
     font-weight: 600;
     margin-top: 20px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     justify-self: center;
     justify-items: start;
-    gap: 60px;
+    gap: 40px;
     font-size: 1.2rem;
     background-color: var(--color-backgroun)
 }
 .info-item {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    gap: 10px;
 }
 .info-item span {
     text-align: start;
@@ -56,8 +55,8 @@
 }
 .aditional-info {
     box-sizing: border-box; /* igual que .pet-info */
-    width: 800px;
-    max-width: 100%;
+    max-width: 800px;
+    width: 100%;
     padding: 20px;
     margin: 20px 0px;
     display: flex;
@@ -72,6 +71,7 @@
 .title{
     text-align: center;
     font-size: 1.5rem;
+    margin: 0;
 }
 .adoption-button {
     margin-top: 20px;
@@ -114,8 +114,8 @@
     animation: float 0.5s ease forwards;
 }
 #map {
-    width: 800px;
-    max-width: 100%;
+    max-width: 800px;
+    width: 100%;
     /* proporcion 800x600 */
     aspect-ratio: 4 / 3;
     border-radius: 15px;
@@ -131,10 +131,27 @@
     font-weight: 600;
 }
 
-@media(max-width: 850px) {
+@media(max-width: 1000px) {
 
     :host {
         display: block;
         padding-inline: 15px;
+    }
+
+    .info-item {
+        flex-direction: column;
+        gap: 0px;
+    }
+
+    .pet-name h1 {
+        text-align: center;
+        font-size: 2rem;
+    }
+}
+
+@media(max-width: 650px) {
+
+    .pet-info{
+        gap: 20px;
     }
 }

@@ -1,5 +1,5 @@
 .body {
-    margin: 120px 50px 50px 50px;
+    padding: 6rem 3rem 1rem 3rem;
     font-size: 0.8rem;
     width: 80%;
     margin-inline: auto;
@@ -8,4 +8,12 @@ img {
     height: 20px;
     width: 20px;
     margin-right: 10px;
+}
+
+@media (max-width: 1000px) {
+
+    .body{
+        padding: 3rem 1rem 1rem 1rem;
+        width: 100%;
+    }
 }

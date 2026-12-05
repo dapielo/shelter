@@ -2,9 +2,11 @@
     <h1> {{petFormatted().name?.toUpperCase()}} </h1>
 </div>
 
-<div class="errorMessage" [appScrollTopOnError]="errorMessage" [class.visible]="errorMessage()">
-    {{errorMessage()}}
-</div>
+@if (errorMessage()) {   
+    <div class="errorMessage" [appScrollTopOnError]="errorMessage" [class.visible]="errorMessage()">
+        {{errorMessage()}}
+    </div>
+}
 
 <div class="pet-image">
     <img [src]="imageRoute()" alt="Imagen de la mascota">

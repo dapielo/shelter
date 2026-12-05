@@ -73,7 +73,7 @@ export class PetInfo implements OnInit, OnDestroy {
                     container: 'map',
                     style: 'https://tiles.openfreemap.org/styles/liberty',
                     center: [pet!.lon, pet!.lat],
-                    zoom: 8,
+                    zoom: 8
                 })
             }
 /** 
