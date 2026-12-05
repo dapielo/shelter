@@ -32,7 +32,6 @@ html {
     scrollbar-gutter: stable;
 }
 body{
-    margin: 0 auto;
     font-family: Arial, sans-serif;
     background-color: var(--background-color);
     color: var(--text-color);

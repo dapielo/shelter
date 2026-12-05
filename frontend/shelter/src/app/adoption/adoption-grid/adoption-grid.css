@@ -18,3 +18,9 @@
     border-radius: 10px;
     transition: transform 0.5s, box-shadow 0.5s
 }
+
+@media (max-width: 600px) {
+    .grid {
+        padding: 10px 5px;   /* en vez de 20px por todos lados */
+    }
+}

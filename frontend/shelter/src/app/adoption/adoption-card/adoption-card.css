@@ -88,23 +88,37 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
+        gap: 0px;
     }
 
     .card-info {
         grid-template-columns: 1fr 1fr;
     }
-
     
     .buttons {
         margin-top: 5px;
         flex-direction: row;
+    }
+
+    .card img {
+        width: 250px;
     }
 }
 
 @media (max-width: 420px) {
 
     .buttons {
+        justify-self: center;
         margin-top: 5px;
-        flex-direction: column;
     }
+
+    .card-info {
+        width: 100%;
+        padding: 10px 0px;
+    }
+
+    .info-item.buttons {
+        margin-top: 10px;
+    }
+
 }

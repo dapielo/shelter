@@ -9,7 +9,7 @@
         <div class="card-item">
             <!-- Enlace real a la ficha de la mascota (permite abrir en pestaña nueva) -->
             <a class="item-pet pet-link" [routerLink]="['/pet', 'info', pet.id]">
-                <app-pet-card [pet]="pet"/>
+                <app-pet-card [pet]="pet" class="petcard"/>
             </a>
             <div class="item-buttons">
                 <!-- Le pongo el ! porque es un atributo opcional, asi le indico a angular que se que no va a ser null ni undefined-->
