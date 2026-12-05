@@ -25,6 +25,7 @@
     display: block;
     color: inherit;
     text-decoration: none;
+    border-radius: 10px;
 }
 /* En pantallas muy estrechas, una sola columna para que las tarjetas no queden demasiado apretadas */
 @media (max-width: 500px) {
