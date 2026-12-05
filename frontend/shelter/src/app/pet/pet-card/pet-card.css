@@ -62,4 +62,12 @@
         max-width: 100%;
         align-items: center;
     }
+
+    :host(.petcard) .card {
+        flex-direction: column;
+    }
+
+    .card img {
+        width: 200px;
+    }
 }

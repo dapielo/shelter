@@ -37,7 +37,8 @@
     justify-items: start;
     gap: 40px;
     font-size: 1.2rem;
-    background-color: var(--color-backgroun)
+    background-color: var(--color-backgroun);
+    margin-inline: auto;
 }
 .info-item {
     display: flex;
@@ -66,7 +67,7 @@
     border-radius: 10px;
     font-size: 1.2rem;
     background-color: var(--color-backgroun);
-
+    margin-inline: auto;
 }
 .title{
     text-align: center;
