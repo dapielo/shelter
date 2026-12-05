@@ -5,7 +5,7 @@
     <div class="body">
 
     @if (errorMessage()) {
-        <div class="errorMessage visible">{{ errorMessage() }}</div>
+        <div class="errorMessage visible" [appScrollTopOnError]="errorMessage">{{ errorMessage() }}</div>
     }
 
     @if (adoptionsAsOwner().length === 0) {

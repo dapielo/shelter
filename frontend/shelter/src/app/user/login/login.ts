@@ -2,11 +2,12 @@ import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../user/auth-service';
+import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
 
 @Component({
     selector: 'app-login',
     // Es un formulario reactivo, caargamos el modulo
-    imports: [ReactiveFormsModule, RouterLink],
+    imports: [ReactiveFormsModule, RouterLink, ScrollTopOnError],
     templateUrl: './login.html',
     styleUrl: './login.css',
 })
@@ -15,7 +16,8 @@ export class Login implements OnInit {
 
     authService = inject(AuthService);
     router = inject(Router);
-    errorMessage = signal<string>('');
+    // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
+    errorMessage = signal<string>('', { equal: () => false });
     // este error captura el queryParam error que le envian otros componentes bajo ciertas acciones que requieren de autenticacion
     error = input<string>();
 
@@ -39,7 +41,6 @@ export class Login implements OnInit {
         const error = this.error() ?? null;
         if (error) {
             this.errorMessage.set(error);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     }
 
@@ -47,7 +48,6 @@ export class Login implements OnInit {
 
         if (!this.formLogin.valid) {
             this.errorMessage.set('El formulario tiene campos que no son validos');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
             return;
         }
 
@@ -68,7 +68,6 @@ export class Login implements OnInit {
             error: err => {
                 // Este es el error del JSON que me envia el backend
                 this.errorMessage.set(err.error.message);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         });
     }

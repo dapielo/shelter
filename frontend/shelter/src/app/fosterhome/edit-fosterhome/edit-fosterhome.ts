@@ -6,10 +6,11 @@ import { FosterHomeDTO } from '../dto/FosterHomeDTO';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../user/auth-service';
 import { Router } from '@angular/router';
+import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
 
 @Component({
     selector: 'app-edit-fosterhome',
-    imports: [ReactiveFormsModule],
+    imports: [ReactiveFormsModule, ScrollTopOnError],
     templateUrl: './edit-fosterhome.html',
     styleUrl: './edit-fosterhome.css',
 })
@@ -24,7 +25,8 @@ export class EditFosterhome implements OnInit {
     // Lo capturo de la ruta
     fosterhomeId = input.required();
     currentFosterHome = signal<FosterHomeDTO | null>(null);
-    errorMessage = signal<string>('');
+    // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
+    errorMessage = signal<string>('', { equal: () => false });
 
     fosterhomeForm = new FormGroup({
 
@@ -45,7 +47,6 @@ export class EditFosterhome implements OnInit {
             error: (err: HttpErrorResponse) => {
                 if (err.status === 0) {
                     this.errorMessage.set('No tienes conexion a internet, intentalo de nuevo mas tarde');
-                    window.scroll({ top: 0, behavior: 'smooth' });
                     return;
                 }
                 if (err.status === 403) {
@@ -53,7 +54,6 @@ export class EditFosterhome implements OnInit {
                     return;
                 } else {
                     this.errorMessage.set(err.error?.message ?? 'No se han podido cargar los datos');
-                    window.scroll({ top: 0, behavior: 'smooth' });
                     return;
                 }
             }
@@ -64,7 +64,6 @@ export class EditFosterhome implements OnInit {
 
         if (this.fosterhomeForm.invalid) {
             this.errorMessage.set("Ambos campos son oligatorios");
-            window.scroll({ top: 0, behavior: 'smooth' });
             return;
         }
 

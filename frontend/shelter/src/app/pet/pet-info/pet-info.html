@@ -2,7 +2,7 @@
     <h1> {{petFormatted().name?.toUpperCase()}} </h1>
 </div>
 
-<div class="errorMessage" [class.visible]="errorMessage()">
+<div class="errorMessage" [appScrollTopOnError]="errorMessage" [class.visible]="errorMessage()">
     {{errorMessage()}}
 </div>
 
@@ -46,7 +46,9 @@
 @if (!isOwner() && petFormatted().status === 'AVAILABLE') {
 
     <div class="body-buttons">
-        <button (click)="initiateAdoption()">Solicitar adopcion</button>
+        <button (click)="initiateAdoption()" [disabled]="sendingAdoption()">
+            {{ sendingAdoption() ? 'Enviando solicitud...' : 'Solicitar adopcion' }}
+        </button>
     </div>
 }
 <div class="map-name"> {{pet()?.mapName}} </div>

@@ -12,6 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -23,7 +24,8 @@ import lombok.Setter;
 @Setter 
 @NoArgsConstructor 
 @AllArgsConstructor 
-@Table (name = "adoptions")
+// Restriccion unica: un usuario solo puede tener una solicitud por mascota (evita duplicados por doble clic o peticiones repetidas)
+@Table (name = "adoptions", uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "pet_id"}))
 public class Adoption {
 
     @Id 

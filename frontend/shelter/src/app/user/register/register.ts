@@ -4,17 +4,19 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { UserSession } from '../dto/UserSession';
 import { Router } from '@angular/router';
 import { RegisterDTO } from '../dto/RegisterDTO';
+import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
 
 @Component({
     selector: 'app-register',
-    imports: [ReactiveFormsModule],
+    imports: [ReactiveFormsModule, ScrollTopOnError],
     templateUrl: './register.html',
     styleUrl: './register.css',
 })
 export class Register {
 
     authService = inject(AuthService);
-    errorMessage = signal<string>('');
+    // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
+    errorMessage = signal<string>('', { equal: () => false });
     router = inject(Router)
 
     formRegister = new FormGroup({

@@ -1,5 +1,5 @@
 <!-- El class.visible evalua lo que hay dentro como si fuese un if para ver si le pone la clase o no -->
-<div class="error" [class.visible]="errorMessage()">
+<div class="error" [appScrollTopOnError]="errorMessage" [class.visible]="errorMessage()">
     {{errorMessage()}}
 </div>
 <div class="form-container">

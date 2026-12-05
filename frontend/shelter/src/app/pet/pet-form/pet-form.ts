@@ -10,10 +10,11 @@ import { PetDTO } from '../dto/PetDTO';
 import { environment } from '../../../environments/environment';
 import { FosterHomeService } from '../../fosterhome/foster-home-service';
 import { FosterHomeDTO } from '../../fosterhome/dto/FosterHomeDTO';
+import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
 
 @Component({
     selector: 'app-pet-form',
-    imports: [ReactiveFormsModule],
+    imports: [ReactiveFormsModule, ScrollTopOnError],
     templateUrl: './pet-form.html',
     styleUrl: './pet-form.css',
 })
@@ -51,7 +52,8 @@ export class PetForm implements OnInit {
     });
 
     imageClientPath = signal<File | null>(null);
-    errorMessage = signal<string>('');
+    // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
+    errorMessage = signal<string>('', { equal: () => false });
 
     onImageSelected(target: HTMLInputElement) {
         this.imageClientPath.set(target.files?.[0] ?? null); // el value del input es el string con la ruta, la imagen se captura con la propiedad files que es un array
@@ -80,14 +82,12 @@ export class PetForm implements OnInit {
                 error: (err: HttpErrorResponse) => {
                     if (err.status === 0) {
                         this.errorMessage.set("Error de conexion, vuelve a intetarlo cuando tengas conexión");
-                        window.scroll({ behavior: 'smooth', top: 0 });
                         return;
                     }
                     if (err.status === 403) {
                         this.authService.logout("/login");
                     } else {
                         this.errorMessage.set(err.error.message);
-                        window.scroll({ behavior: 'smooth', top: 0 });
                     }
                 }
             });
@@ -146,7 +146,6 @@ export class PetForm implements OnInit {
                 error: (err: HttpErrorResponse) => {
                     if (err.status === 0) {
                         this.errorMessage.set("No tienes conexion a internet, vuelve a intentarlo");
-                        window.scroll({ behavior: 'smooth', top: 0 });
                         return;
                     }
                     if (err.status === 403) {
@@ -154,7 +153,6 @@ export class PetForm implements OnInit {
                         return
                     }
                     this.errorMessage.set(err.error?.message ?? "No se ha podido registar la mascota");
-                    window.scroll({ behavior: 'smooth', top: 0 });
                 }
             });
 
@@ -169,7 +167,6 @@ export class PetForm implements OnInit {
                 error: (err: HttpErrorResponse) => {
                     if (err.status === 0) {
                         this.errorMessage.set("No tienes conexion a internet, vuelve a intentarlo");
-                        window.scroll({ behavior: 'smooth', top: 0 });
                         return;
                     }
                     if (err.status === 403) {
@@ -177,7 +174,6 @@ export class PetForm implements OnInit {
                         return
                     }
                     this.errorMessage.set(err.error?.message ?? "No se ha podido registar la mascota");
-                    window.scroll({ behavior: 'smooth', top: 0 });
                 }
             });
         }

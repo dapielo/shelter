@@ -1,6 +1,7 @@
 package com.david.shelter.exception;
 
 import org.springframework.dao.DataAccessException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -9,8 +10,10 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+import lombok.extern.slf4j.Slf4j;
 
-@RestControllerAdvice 
+@Slf4j
+@RestControllerAdvice
 public class GlobalExceptionHandler {
 
     // Si Jackson encuentra un JSON mal formado (poruqe no se corresponde el texto de un campo con uno de los posibles valores de un Enum),
@@ -214,9 +217,28 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(body,HttpStatus.BAD_REQUEST);
     }
 
+    // Salta cuando se viola una restriccion de la base de datos (por ejemplo la restriccion unica usuario-mascota de las adopciones,
+    // si llegan dos peticiones a la vez). Es mas especifica que DataAccessException, asi que Spring usa esta.
+    @ExceptionHandler (DataIntegrityViolationException.class)
+    public ResponseEntity<ExceptionBody> handleDataIntegrityViolation(DataIntegrityViolationException e, WebRequest request) {
+
+        log.warn("Violacion de integridad de datos en {}: {}", request.getDescription(false), e.getMostSpecificCause().getMessage());
+
+        ExceptionBody body = new ExceptionBody(
+            409,
+            "La operación entra en conflicto con datos ya existentes (puede que ya se haya realizado)",
+            request.getDescription(false)
+        );
+
+        return new ResponseEntity<>(body, HttpStatus.CONFLICT);
+    }
+
     // Este error me salio una vez porque por error cerre el contenedor de la base de datos mientras estaba haciendo pruebas
     @ExceptionHandler (DataAccessException.class)
     public ResponseEntity<ExceptionBody> handleDataAccess(DataAccessException e, WebRequest request) {
+
+        // Lo registramos en el log, si no, el error se pierde y no hay forma de saber que ha pasado
+        log.error("Error de acceso a datos en {}", request.getDescription(false), e);
 
         ExceptionBody body = new ExceptionBody(
             503,

@@ -9,13 +9,13 @@ import { AdoptionService } from '../../adoption/adoption-service';
 import { AuthService } from '../../user/auth-service';
 import { LngLat, LngLatBounds, Map as MapLibre, setWorkerUrl } from 'maplibre-gl';
 import { PetDetailDTO } from '../dto/PetDetailDTO';
-
+import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
 // Como usamos vite, nos dice en la documentacion que tenemos que indicar donde esta el worker https://maplibre.org/maplibre-gl-js/docs/#installation
 setWorkerUrl('/maplibre-gl-worker.mjs');
 
 @Component({
     selector: 'app-pet-info',
-    imports: [],
+    imports: [ScrollTopOnError],
     templateUrl: './pet-info.html',
     styleUrl: './pet-info.css',
 })
@@ -38,7 +38,10 @@ export class PetInfo implements OnInit, OnDestroy {
             ageGroup: AgeGroupLabel[this.pet()?.ageGroup ?? ''] ?? 'desconocido'
         }
     })
-    errorMessage = signal<string>('');
+    // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
+    errorMessage = signal<string>('', { equal: () => false });
+    // Mientras la peticion de adopcion esta en curso desactivamos el boton para evitar dobles clics (y solicitudes duplicadas)
+    sendingAdoption = signal<boolean>(false);
     imageRoute = computed<string>(() => {
         return this.petFormatted().imagePath ? `${environment.api}/image/${this.petFormatted().imagePath}` : '/images/default_photo.png'
     });
@@ -96,13 +99,21 @@ export class PetInfo implements OnInit, OnDestroy {
             return;
         }
 
+        if (this.sendingAdoption()) {
+            return;
+        }
+        this.sendingAdoption.set(true);
+        this.errorMessage.set('');
+
         this.adoptionService.iniciateAdoption(Number(this.id())).subscribe({
             next: (data) => {
+                this.sendingAdoption.set(false);
                 alert("La adopcion se ha iniciado, ahora tienes que esperar a recibir una respuesta por parte del hogar de acogida. Se te va a redirigir a tu listado de adociones.")
                 this.router.navigate(["/adoption", "pending"]);
             },
             error: (err) => {
-                this.errorMessage.set("No se ha podido iniciar la adopcion: " + err.error.message);
+                this.sendingAdoption.set(false);
+                this.errorMessage.set("No se ha podido iniciar la adopcion: " + (err.error?.message ?? "error de conexion con el servidor"));
             }
         });
     }

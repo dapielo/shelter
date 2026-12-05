@@ -9,10 +9,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PetService } from '../pet-service';
 import { Observable } from 'rxjs';
+import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
 
 @Component({
     selector: 'app-search-form',
-    imports: [ReactiveFormsModule, PetGrid],
+    imports: [ReactiveFormsModule, PetGrid, ScrollTopOnError],
     templateUrl: './search-form.html',
     styleUrl: './search-form.css',
 })
@@ -28,7 +29,8 @@ export class SearchForm implements OnInit {
 
     pets = signal<PetDTO[]>([]);
     message = signal<string>("Selecciona los filtros de búsqueda y pulsa en Buscar");
-    errorMessage = signal<string>('');
+    // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
+    errorMessage = signal<string>('', { equal: () => false });
     speciesParam = signal<string>('');
 
     searchForm = new FormGroup({

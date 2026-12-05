@@ -4,10 +4,11 @@ import { AdoptionService } from '../adoption-service';
 import { AdoptionGrid } from '../adoption-grid/adoption-grid';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../user/auth-service';
+import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
 
 @Component({
   selector: 'app-pending-adoptions',
-  imports: [AdoptionGrid],
+  imports: [AdoptionGrid, ScrollTopOnError],
   templateUrl: './pending-adoptions.html',
   styleUrl: './pending-adoptions.css',
 })
@@ -18,7 +19,8 @@ export class PendingAdoptions implements OnInit{
 
   adoptionsAsOwner = signal<AdoptionDTO[]>([]);
   adoptionsAsAdopter = signal<AdoptionDTO[]>([]);
-  errorMessage = signal<string>('');
+  // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
+    errorMessage = signal<string>('', { equal: () => false });
   message = signal<string>('');
   loadingOwner = signal<boolean>(true);
   loadingAdopter = signal<boolean>(true);

@@ -7,10 +7,11 @@ import { FosterhomeCard } from '../../fosterhome/fosterhome-card/fosterhome-card
 import { PetService } from '../../pet/pet-service';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ProvinceLabel } from '../dto/ProvinceLabel';
+import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
 
 @Component({
     selector: 'app-fosterhome',
-    imports: [FosterhomeCard, ReactiveFormsModule],
+    imports: [FosterhomeCard, ReactiveFormsModule, ScrollTopOnError],
     templateUrl: './fosterhome.html',
     styleUrl: './fosterhome.css',
 })
@@ -21,7 +22,8 @@ export class Fosterhome implements OnInit {
     petService = inject(PetService);
 
     fosterHomes = signal<FosterHomeDTO[]>([]);
-    errorMessage = signal<string>('');
+    // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
+    errorMessage = signal<string>('', { equal: () => false });
     loading = signal<boolean>(true);
     showAddForm = signal<boolean>(false);
 
@@ -48,7 +50,6 @@ export class Fosterhome implements OnInit {
                 } else {
                     this.loading.set(false);
                     this.errorMessage.set(err.error.message);
-                    window.scroll({ behavior: 'smooth', top: 0 });
                 }
             }
         });
@@ -67,10 +68,8 @@ export class Fosterhome implements OnInit {
                 error: (err: HttpErrorResponse) => {
                     if (err.status === 0) {
                         this.errorMessage.set("Error de conexion, vuelvelo a intentar");
-                        window.scroll({ behavior: 'smooth', top: 0 });
                     } else {
                         this.errorMessage.set(err.error.message);
-                        window.scroll({ behavior: 'smooth', top: 0 });
                     }
                 }
             });
@@ -86,10 +85,8 @@ export class Fosterhome implements OnInit {
                 error: (err: HttpErrorResponse) => {
                     if (err.status === 0) {
                         this.errorMessage.set("Error de conexion, vuelvelo a intentar");
-                        window.scroll({ behavior: 'smooth', top: 0 });
                     } else {
                         this.errorMessage.set(err.error.message);
-                        window.scroll({ behavior: 'smooth', top: 0 });
                     }
                 }
             });
@@ -101,7 +98,6 @@ export class Fosterhome implements OnInit {
 
         if (!this.fosterHomeForm.valid) {
             this.errorMessage.set("Los datos del hogar no son correctos");
-            window.scroll({ behavior: 'smooth', top: 0 });
             return;
         }
         this.errorMessage.set('');
@@ -113,10 +109,8 @@ export class Fosterhome implements OnInit {
             error: (err: HttpErrorResponse) => {
                 if (err.status === 0) {
                     this.errorMessage.set('Error de conexion, revisa si tienes internet');
-                    window.scroll({ behavior: 'smooth', top: 0 });
                 } else {
                     this.errorMessage.set(err.error.message);
-                    window.scroll({ behavior: 'smooth', top: 0 });
                 }
             }
         })

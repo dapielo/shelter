@@ -1,7 +1,7 @@
 <h1>BUSCADOR DE MASCOTAS</h1>
 
 @if (errorMessage()) {
-    <div class="errorMessage visible">{{ errorMessage() }}</div>
+    <div class="errorMessage visible" [appScrollTopOnError]="errorMessage">{{ errorMessage() }}</div>
 }
 
 <div class="form">

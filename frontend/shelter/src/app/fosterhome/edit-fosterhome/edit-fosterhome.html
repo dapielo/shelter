@@ -1,6 +1,6 @@
 <h1>Editar datos del hogar</h1>
 
-<div class="errorMessage" [class.visible]="errorMessage()"> {{errorMessage()}} </div>
+<div class="errorMessage" [appScrollTopOnError]="errorMessage" [class.visible]="errorMessage()"> {{errorMessage()}} </div>
 
 <form class="form" [formGroup]="fosterhomeForm" (submit)="onSubmit()">
 

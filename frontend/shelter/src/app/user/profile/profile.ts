@@ -6,10 +6,11 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { UserService } from '../user-service';
 import { UserUpdateDTO } from '../dto/UserUpdateDTO';
 import { HttpErrorResponse } from '@angular/common/http';
+import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
 
 @Component({
     selector: 'app-profile',
-    imports: [ReactiveFormsModule, RouterLink],
+    imports: [ReactiveFormsModule, RouterLink, ScrollTopOnError],
     templateUrl: './profile.html',
     styleUrl: './profile.css',
 })
@@ -32,7 +33,8 @@ export class Profile implements OnInit {
 
     });
 
-    errorMessage = signal<string>('');
+    // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
+    errorMessage = signal<string>('', { equal: () => false });
 
     ngOnInit() {
 
@@ -51,14 +53,12 @@ export class Profile implements OnInit {
         // Si el formulario sale como invalido es poruqe no se ha metido la contraseña, volvemos
         if (this.userForm.invalid) {
             this.errorMessage.set("Tienes que introducir la contraseña para guardar los cambios");
-            window.scrollTo({ top: 0, behavior: 'smooth' });
             return;
         }
 
         // Si las contraseñas nuevas no coinciden, volvemos
         if (this.userForm.controls.newPassword.value !== this.userForm.controls.passwordVerification.value) {
             this.errorMessage.set("Las contraseñas no coinciden");
-            window.scrollTo({ top: 0, behavior: 'smooth' });
             return;
         }
 
@@ -75,7 +75,6 @@ export class Profile implements OnInit {
             error: (err: HttpErrorResponse) => {
                 if (err.status === 0) {
                     this.errorMessage.set("No tienes conexion a internet, vuelve a intentarlo más tarde.");
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
                     return;
                 }
                 if (err.status === 403) {
@@ -83,7 +82,6 @@ export class Profile implements OnInit {
                     return;
                 }
                 this.errorMessage.set(err.error?.message ?? 'No se ha podido realizar la solicitud');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         })
     }

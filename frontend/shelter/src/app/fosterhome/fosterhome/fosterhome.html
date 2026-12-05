@@ -4,7 +4,7 @@
 } @else {
     
     <div class="body">
-        <div class="error" [class.visible]="errorMessage()"> {{errorMessage()}} </div>
+        <div class="error" [appScrollTopOnError]="errorMessage" [class.visible]="errorMessage()"> {{errorMessage()}} </div>
 
         @if (fosterHomes().length == 0) {
             <h1>Nada que mostrar.</h1>

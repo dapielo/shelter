@@ -4,10 +4,11 @@ import { AdoptionService } from '../adoption-service';
 import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import { AuthService } from '../../user/auth-service';
 import { AdoptionGrid } from '../adoption-grid/adoption-grid';
+import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
 
 @Component({
     selector: 'app-adoption-history',
-    imports: [AdoptionGrid],
+    imports: [AdoptionGrid, ScrollTopOnError],
     templateUrl: './adoption-history.html',
     styleUrl: './adoption-history.css',
 })
@@ -17,7 +18,8 @@ export class AdoptionHistory implements OnInit {
     authService: AuthService = inject(AuthService);
 
     closedAdoptions = signal<AdoptionDTO[]>([]);
-    errorMessage = signal<string>('');
+    // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
+    errorMessage = signal<string>('', { equal: () => false });
     loading = signal<boolean>(true);
 
     ngOnInit(): void {
