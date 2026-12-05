@@ -4,7 +4,10 @@
 } @else {
     
     <div class="body">
-        <div class="error" [appScrollTopOnError]="errorMessage" [class.visible]="errorMessage()"> {{errorMessage()}} </div>
+        <!-- Con @if el div solo existe cuando hay error, asi no ocupa espacio (ni sus margenes) cuando no lo hay -->
+        @if (errorMessage()) {
+            <div class="error visible" [appScrollTopOnError]="errorMessage"> {{errorMessage()}} </div>
+        }
 
         @if (fosterHomes().length == 0) {
             <h1>Nada que mostrar.</h1>

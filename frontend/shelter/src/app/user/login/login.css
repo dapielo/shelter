@@ -1,6 +1,9 @@
 :host {
     --color-background: rgb(255, 255, 255);
 }
+h1 {
+        text-align: center;
+}
 .error {
     margin-top: 30px;
     min-height: 20px;
@@ -14,33 +17,39 @@
     animation: float 0.5s ease forwards;
 }
 .form-container {
-    width: fit-content;
     margin-inline: auto;
     display: flex;
-    justify-self: center;
+    justify-content: center;
     margin-top: 10px;
-    padding: 10px 120px 40px 120px;
+    padding: 20px 0px;
     font-size: 1.2rem;
     border: 1px solid var(--color-outline);
     border-radius: 10px;
+    max-width: 600px;
+    box-sizing: border-box;
+    width: 100%;
 }
 .form {
+    width: 100%;
     display: flex;
     align-items: center;
     flex-direction: column;
     gap: 20px;
 }
+
 .form-field {
     display: flex;
     flex-direction: column;
     gap:10px;
+    width: 100%;
+    max-width: 400px;
 }
 .form-field input {
     border: 1px solid var(--color-shadow);
     border-radius: 5px;
     height: 30px;
-    width: 300px;
-    max-width: 100%;
+    max-width: 500px;
+    width: 100%;
 }
 .form-field input:focus{
     outline: .5px solid var(--color-input-outline);
@@ -64,5 +73,15 @@
     margin-top: 20px;
     display: flex;
     justify-content: center;
+}
+
+@media (max-width: 650px) {
+
+    .form-container {
+        width: auto;
+        padding: 20px;
+        margin: 15px;
+    }
+
 }
 

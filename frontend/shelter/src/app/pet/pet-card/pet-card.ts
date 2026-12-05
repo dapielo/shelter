@@ -1,8 +1,7 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { PetDTO } from '../dto/PetDTO';
 import { SpeciesLabel } from '../dto/SpeciesLabels';
 import { AgeGroupLabel } from '../../adoption/dto/AgeGroupLabel';
-import { Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
 
 @Component({
@@ -14,7 +13,6 @@ import { environment } from '../../../environments/environment';
 
 export class PetCard {
 
-    router = inject(Router);
     // input es un signal que recibe un parametro que le pasa el componente padre a traves de la plantilla html, required si es olbigatorio
     pet = input.required<PetDTO>();
 
@@ -31,7 +29,6 @@ export class PetCard {
         return this.petFormatted().imagePath ? `${environment.api}/image/${this.petFormatted().imagePath}` : `images/default_photo.png`;
     });
 
-    toPetInfo() {
-        this.router.navigate(["/pet", "info", `${this.pet().id}`]);
-    }
+    // La navegacion a la ficha ya no se hace aqui con router.navigate: la tarjeta va envuelta en un <a routerLink>
+    // en el componente padre (pet-grid, fosterhome-card), asi el navegador la trata como un enlace real
 }

@@ -1,6 +1,6 @@
 h1 {
     text-align:center ;
-    margin: 30px 0px;
+    margin-top: 40px;
 }
 .form {
     margin-inline: auto;
@@ -13,13 +13,16 @@ h1 {
 .form form {
     display: flex;
     justify-content: space-evenly;
-    border: 1px solid var()
+    border: 1px solid var();
+    width: 100%;
 }
 .form-item {
     display: flex;
     flex-direction: column;
     gap: 20px;
     font-size: 1.5rem;
+    width: 100%;
+    margin: 0px 10px;
 }
 select {
     height: 30px;
@@ -58,7 +61,7 @@ select:hover {
     animation: 1s float ease ;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 950px) {
 
     .form form {
         flex-direction: column;
@@ -69,10 +72,12 @@ select:hover {
 
     .form-item {
         flex-direction: column;
+        align-items: center;
         gap: 0px;
     }
 
     .form-item select{
         margin-bottom: 10px;
+        width: 85%;
     }
 }

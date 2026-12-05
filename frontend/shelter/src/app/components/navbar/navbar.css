@@ -108,8 +108,15 @@
     .navbar {
         flex-wrap: wrap;
         height: fit-content;
+        justify-content: center;
     }
     .navbar-bar {
         flex-wrap: wrap;
+    }
+    /* En escritorio la user-bar tiene ancho fijo y margen a la derecha; al pasar a otra linea
+       eso la dejaba pegada a la izquierda, asi que aqui la dejamos con su ancho natural y centrada */
+    .user-bar {
+        width: auto;
+        margin: 0 auto 8px;
     }
 }

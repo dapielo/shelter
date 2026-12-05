@@ -29,6 +29,12 @@
     transform: translate(-5px,-5px);
     box-shadow: 3px 3px 3px var(--color-box-shadow);
 }
+/* El <a> que envuelve la tarjeta: bloque, y sin el azul/subrayado de los enlaces */
+.pet-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
 .item-buttons{
     display: flex;
     flex-direction: column;

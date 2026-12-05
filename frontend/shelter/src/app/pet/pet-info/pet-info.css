@@ -26,7 +26,10 @@
     border: 1px solid var(--color-shadow);
     padding: 20px;
     border-radius: 10px;
-    width: 760px; /*760 porque tenemos 20 + 20 de padding y quiero que cuadre con la foto*/
+    /* border-box: el width y el max-width incluyen padding y borde, asi mide 800 como la foto
+       y en movil no se pasa del 100% (con content-box media 100% + 40px de padding y se salia) */
+    box-sizing: border-box;
+    width: 800px;
     max-width: 100%;
     font-weight: 600;
     margin-top: 20px;
@@ -52,7 +55,8 @@
     color: var(--text-grey);
 }
 .aditional-info {
-    width: 760px;
+    box-sizing: border-box; /* igual que .pet-info */
+    width: 800px;
     max-width: 100%;
     padding: 20px;
     margin: 20px 0px;
@@ -125,4 +129,12 @@
     font-family: 'Courier New', Courier, monospace;
     font-size: 1.2rem;
     font-weight: 600;
+}
+
+@media(max-width: 850px) {
+
+    :host {
+        display: block;
+        padding-inline: 15px;
+    }
 }

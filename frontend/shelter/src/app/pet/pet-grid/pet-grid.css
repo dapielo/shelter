@@ -4,7 +4,9 @@
 .grid {
     margin-inline: auto;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    /* minmax(0, 1fr) en vez de 1fr: un 1fr no encoge por debajo del ancho minimo de su contenido
+       (imagen, textos), y en pantallas muy estrechas eso hacia que la cuadricula se saliera de la pagina */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     background-color: var(--color-background);
    /* box-shadow: 0 0 2px var(--color-shadow); */
     padding: 20px;
@@ -18,4 +20,16 @@
 .grid-card{
     transition: transform 0.5s, box-shadow 0.5s;
     border-radius: 10px;
+}
+.grid-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+/* En pantallas muy estrechas, una sola columna para que las tarjetas no queden demasiado apretadas */
+@media (max-width: 500px) {
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 10px;
+    }
 }

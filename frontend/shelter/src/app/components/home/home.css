@@ -12,15 +12,18 @@
     border-radius: 10px;
 }
 h1 {
+    /* fit-content: la caja (y su borde inferior) mide lo que el texto, max-width evita que pase del ancho disponible,
+       y margin-inline auto la centra */
+    width: fit-content;
+    max-width: 100%;
     margin-inline: auto;
     font-family: 'Quattrocento', Arial, sans-serif;
-    font-size: 3rem;
+    /* El tamaño se adapta al ancho de pantalla (minimo 1.8rem, maximo 3rem) para que "BIENVENIDO" quepa en moviles */
+    font-size: clamp(1.3rem, 8vw, 3rem);
     text-align: center;
     margin-top: 40px;
     margin-bottom: 50px;
     border-bottom: 1px solid black;
-    width: 50%;
-    justify-self: center;
 }
 h2{
     margin-bottom: 40px;
@@ -58,7 +61,6 @@ h3 {
     flex-direction: column;
     overflow: hidden;
     transition: transform 0.5s, box-shadow 0.5s;
-
 }
 .filter-catdog:hover {
     cursor: pointer;

@@ -1,9 +1,12 @@
-<div class="card" (click)="toPetInfo()">
-    <div class="card-image">    
+<!-- La navegacion a la ficha la hace el <a routerLink> que envuelve la tarjeta (en pet-grid y fosterhome-card),
+     asi el navegador la trata como un enlace real (abrir en pestaña nueva, ctrl+clic...) -->
+<div class="card">
+    <div class="card-image">
         @if (imgRoute()){
             <img src={{imgRoute()}} alt="Imagen de la mascota">
         } @else {
-            <img src="/public/images/default_photo.png" alt="Imagen de la mascota">
+            <!-- La carpeta public se sirve desde la raiz, la ruta no lleva /public -->
+            <img src="images/default_photo.png" alt="Imagen de la mascota">
         }
     </div>
     <div class="card-info">
