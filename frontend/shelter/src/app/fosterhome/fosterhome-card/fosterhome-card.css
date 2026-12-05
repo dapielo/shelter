@@ -38,7 +38,9 @@
     margin-left: 30px;
 }
 .item-buttons button, .body-buttons button {
-    height: 40px;
+    min-height: 40px;
+    padding: 6px 12px;
+    line-height: 1.2;
     min-width: 100px;
     border-radius: 5px;
     border:1px solid var(--color-shadow);
@@ -49,7 +51,9 @@
     gap: 20px;
 }
 .card-buttons button, .body-buttons button {
-    height: 40px;
+    min-height: 40px;
+    padding: 6px 12px;
+    line-height: 1.2;
     min-width: 120px;
     border-radius: 5px;
     border:1px solid var(--color-shadow);
@@ -70,5 +74,8 @@
         margin: 10px 0px;
     }
 
+    .card-buttons {
+        flex-direction: column;
+    }
 }
 

@@ -41,11 +41,13 @@ body{
     outline: 1px solid var(--color-focus);
 }
 .button {
-    height: 40px;
+    min-height: 40px; /* min-height en vez de height: si el texto pasa a dos lineas, el boton crece */
+    padding: 6px 0px;
+    line-height: 1.2;
     min-width: 120px;
     padding-inline: 12px;
     font-size: 1rem;
-    white-space: nowrap;
+    white-space: normal; /* permite que el texto salte de linea en vez de salirse del boton */
     border-radius: 5px;
     border:1px solid var(--color-shadow);
 }

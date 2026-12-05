@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-ShelterApplication<shelter>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.david.shelter.ShelterApplication",
+            "projectName": "shelter",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
