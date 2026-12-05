@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Session } from '../../user/session/session';
 import { AuthService } from '../../user/auth-service';
@@ -13,4 +13,14 @@ import { AuthService } from '../../user/auth-service';
 export class Navbar {
 
     public authService = inject(AuthService);
+
+    menuOpen = signal<boolean>(false);
+
+    closeMenu() {
+        this.menuOpen.set(false);
+    }
+
+    toggleMenu() {
+        this.menuOpen.update(prev => !prev);
+    }
 }

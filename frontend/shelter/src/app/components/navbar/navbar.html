@@ -1,14 +1,16 @@
 <div class="navbar">
-    <div class="navbar-bar">
+    
         <a routerLink="/"><img src="images/shelter_icon.png" alt="Shelter"></a>
-        <a routerLink="/">Inicio</a>
-        <a routerLink="/pet/search">Buscador</a>
-        <!-- los corchetes se usan cuando queremos acceder al ts para meter logica en la plantilla -->
-        <a [routerLink]="authService.isLogged() ? '/adoption/pending' : '/login'">Adopciones</a>
-        <a [routerLink]="authService.isLogged() ? '/adoption/history' : '/login'">Historial</a>
-        <a [routerLink]="authService.isLogged() ? '/fosterhome' : '/login'">Mis hogares</a>
-        <a [routerLink]="authService.isLogged() ? '/profile' : '/login'">Mi perfil</a>
-    </div>
+
+        <div class="navbar-bar" [class.open]="menuOpen()">
+            <a routerLink="/" (click)="closeMenu()">Inicio</a>
+            <a routerLink="/pet/search" (click)="closeMenu()">Buscador</a>
+            <!-- los corchetes se usan cuando queremos acceder al ts para meter logica en la plantilla -->
+            <a [routerLink]="authService.isLogged() ? '/adoption/pending' : '/login'" (click)="closeMenu()">Adopciones</a>
+            <a [routerLink]="authService.isLogged() ? '/adoption/history' : '/login'" (click)="closeMenu()">Historial</a>
+            <a [routerLink]="authService.isLogged() ? '/fosterhome' : '/login'" (click)="closeMenu()">Mis hogares</a>
+            <a [routerLink]="authService.isLogged() ? '/profile' : '/login'" (click)="closeMenu()">Mi perfil</a>
+        </div>
     <div class="user-bar">
         <app-session class="session"/>
         <!-- Cada icono va dentro de un contenedor .icon: el fondo del hover se pone en el contenedor y el filter solo en la imagen,
@@ -26,4 +28,9 @@
             </a>
         }
     </div>
+
+    <button class="icon menu-toggle" type="button" (click)="toggleMenu()">
+        <img src="images/menu.svg" alt="">
+    </button>
+
 </div>
