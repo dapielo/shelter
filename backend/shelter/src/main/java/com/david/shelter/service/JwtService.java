@@ -18,7 +18,7 @@ import io.jsonwebtoken.security.Keys;
 public class JwtService {
 
     // Semilla que se usa para la encriptacion, inyectamos el valor desde el application.properties
-    @Value("${CRYPTO_SEED}")
+    @Value("${jwt.secret}")
     private String CRYPTO_SEED;
     // Expiracion del token, en horas
     @Value("${JWT_EXPIRATION}")
