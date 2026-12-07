@@ -16,7 +16,6 @@ services:
       retries: 30
     restart: unless-stopped
     
-
   shelter-backend:
     build: ./backend/shelter
     environment:
@@ -24,6 +23,10 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://shelter-db:3306/shelter
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
       MAIL.PASSWORD: ${MAIL_PASSWORD}
+      CRYPTO_SEED: ${CRYPTO_SEED}
+      admin.email: ${admin.email}
+      admin.password: ${admin.password}
+
     volumes:
       - uploads:/app/uploads
     depends_on:
