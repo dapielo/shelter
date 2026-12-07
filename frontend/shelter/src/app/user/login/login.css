@@ -4,18 +4,6 @@
 h1 {
         text-align: center;
 }
-.error {
-    margin-top: 30px;
-    min-height: 20px;
-    display: flex;
-    justify-content: center;
-    color: var(--color-error-message);
-    font-weight: bold;
-    font-size: 20px;
-}
-.visible {
-    animation: float 0.5s ease forwards;
-}
 .form-container {
     margin-inline: auto;
     display: flex;

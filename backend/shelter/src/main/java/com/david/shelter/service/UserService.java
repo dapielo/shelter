@@ -43,17 +43,17 @@ public class UserService {
     @Transactional // Esta anotacion permite que este metodo se trate como una transaccion, si un paso falla, toda la operacion falla, se trata como una operacion atómica
     public UserResponse createUser(UserRequest dto) {
 
-        // Si el nombre de usuario tiene menos de 3 caracteres, o mas de 10, o no empieza por una letra, no es valido
-        if(dto.username().length() < 3 || dto.username().length() > 10 || !Character.isLetter(dto.username().charAt(0))) {
-            throw new UserException("El nombre de usuario ha de empezar por al menos una letra y tener entre 3 y 10 caracteres");
+        // Si el nombre de usuario tiene menos de 2 caracteres, o mas de 30, o no empieza por una letra, no es valido
+        if(dto.username().length() < 2 || dto.username().length() > 30 || !Character.isLetter(dto.username().charAt(0))) {
+            throw new UserException("El nombre de usuario tiene que empezar por una letra y tener entre 2 y 30 caracteres");
         }
         // Comprobamos que el email tenga un formato correcto
         if (!Validator.isValidEmail(dto.email())) {
             throw new UserException("El email no tiene un formato correcto");
         }
-        // Comprobamos que la contraseña tenga entre 8 y 20 caracteres
-        if (dto.password().length() < 8 || dto.password().length() > 20) {
-            throw new UserException("La contrasñea tiene que tener entre 8 y 20 carateres");
+        // Comprobamos que la contraseña tenga entre 8 y 30 caracteres
+        if (dto.password().length() < 8 || dto.password().length() > 30) {
+            throw new UserException("La contraseña tiene que tener entre 8 y 30 caracteres");
         }
 
         Optional<User> existent = userRepository.findByEmail(dto.email());
@@ -114,9 +114,9 @@ public class UserService {
         // Actualizacion de nombre de usuario (si lo trae)
         if (dto.username() != null && !dto.username().isBlank()){
 
-            // Si el nombre de usuario tiene menos de 3 caracteres, o mas de 10, o no empieza por una letra, no es valido
-            if(dto.username().length() < 3 || dto.username().length() > 10 || !Character.isLetter(dto.username().charAt(0))) {
-                throw new UserException("El nombre de usuario ha de empezar por al menos una letra y tener entre 3 y 10 caracteres");
+            // Si el nombre de usuario tiene menos de 2 caracteres, o mas de 30, o no empieza por una letra, no es valido
+            if(dto.username().length() < 2 || dto.username().length() > 30 || !Character.isLetter(dto.username().charAt(0))) {
+                throw new UserException("El nombre de usuario tiene que empezar por una letra y tener entre 2 y 30 caracteres");
             }
 
             user.setUsername(dto.username());
@@ -126,8 +126,8 @@ public class UserService {
         if (dto.newPassword() != null && !dto.newPassword().isBlank()) {
     
             // Comprobamos la longitud de contraseña
-            if (dto.newPassword().length() < 8 || dto.newPassword().length() > 20) {
-                throw new UserException("La contraseña tiene que tener entre 8 y 20 caracteres");
+            if (dto.newPassword().length() < 8 || dto.newPassword().length() > 30) {
+                throw new UserException("La contraseña tiene que tener entre 8 y 30 caracteres");
             }
             
             // Comprobamos que la contraseña nueva y su verificacion coinciden

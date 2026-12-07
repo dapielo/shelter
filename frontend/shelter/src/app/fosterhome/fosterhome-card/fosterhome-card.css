@@ -77,7 +77,10 @@
 
     .card {
         text-align: center;
-        margin-top: 20px;
+        margin: 20px 15px 0px 15px;
+        box-sizing: content-box;
+        padding-left: 10%;
+        padding-right: 10%;
     }
 
     .item-pet {
@@ -86,6 +89,7 @@
 
     .card-item{
         flex-direction: column;
+        width: 100%;
     }
 
     .item-buttons {
@@ -95,6 +99,18 @@
 
     .card-buttons {
         flex-direction: column;
+    }
+
+    .petcard {
+        width: 70%;
+        justify-self: center;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .petcard {
+        width: 100%;
     }
 }
 

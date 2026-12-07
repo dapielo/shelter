@@ -51,16 +51,6 @@ select:hover {
 .results h2 {
     text-align: center;
 }
-.errorMessage {
-    color: var(--color-error-message);
-    font-weight: 600;
-    margin-bottom:30px;
-    min-height: 30px;
-    text-align: center;
-}
-.visible {
-    animation: 1s float ease ;
-}
 
 @media (max-width: 1100px) {
 

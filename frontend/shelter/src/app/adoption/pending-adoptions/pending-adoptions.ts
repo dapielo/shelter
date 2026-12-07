@@ -4,11 +4,11 @@ import { AdoptionService } from '../adoption-service';
 import { AdoptionGrid } from '../adoption-grid/adoption-grid';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../user/auth-service';
-import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
+import { toast } from 'ngx-sonner';
 
 @Component({
   selector: 'app-pending-adoptions',
-  imports: [AdoptionGrid, ScrollTopOnError],
+  imports: [AdoptionGrid],
   templateUrl: './pending-adoptions.html',
   styleUrl: './pending-adoptions.css',
 })
@@ -19,8 +19,6 @@ export class PendingAdoptions implements OnInit{
 
   adoptionsAsOwner = signal<AdoptionDTO[]>([]);
   adoptionsAsAdopter = signal<AdoptionDTO[]>([]);
-  // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
-    errorMessage = signal<string>('', { equal: () => false });
   message = signal<string>('');
   loadingOwner = signal<boolean>(true);
   loadingAdopter = signal<boolean>(true);
@@ -35,19 +33,19 @@ export class PendingAdoptions implements OnInit{
     this.adoptionService.getAdoptionsAsOwner().subscribe({
       next: (data) => {
         this.adoptionsAsOwner.set([...data]);
-        this.errorMessage.set('');
         this.loadingOwner.set(false);
       },
       error: (err: HttpErrorResponse) => {
         if (err.status === 403) {
+          toast.warning("Ha caducado la sesión");
           this.auth.logout("/login");
         } 
         if (err.status === 0) {
           this.loadingOwner.set(false);
-          this.errorMessage.set("Error de conexion, intentalo de nuevo mas tarde.")
+          toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
         }else {
           this.loadingOwner.set(false);
-          this.errorMessage.set(err.error.message);
+          toast.error(err.error.message);
         }
       }
     });
@@ -55,7 +53,6 @@ export class PendingAdoptions implements OnInit{
     this.adoptionService.getAdoptionsAsAdopter().subscribe({
       next: (data) => {
         this.adoptionsAsAdopter.set([...data]);
-        this.errorMessage.set('');
         this.loadingAdopter.set(false);
       },
       error: (err: HttpErrorResponse) => {
@@ -64,10 +61,10 @@ export class PendingAdoptions implements OnInit{
         }
         if (err.status === 0) {
           this.loadingAdopter.set(false);
-          this.errorMessage.set("Error de conexion, intentalo de nuevo mas tarde.")
+          toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
         }else {
           this.loadingAdopter.set(false);
-          this.errorMessage.set(err.error.message);
+          toast.error(err.error.message);
         }
       }
     });
@@ -78,20 +75,19 @@ export class PendingAdoptions implements OnInit{
     this.adoptionService.acceptAdoption(adoptionId).subscribe({
       next: () => {
         this.message.set("Se ha aceptado la peticion de adopción puedes consultar su email del adoptante en el apartado de historial")
-        this.errorMessage.set('');
         // refrescamos los datos
         this.loadData();
       },
       error: (err:HttpErrorResponse) => {
         if (err.status === 0) {
           this.message.set('');
-          this.errorMessage.set('Error de conexion, vuelvelo a intentar más tarde');
+          toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
         } 
         if (err.status === 403) {
           this.auth.logout("/login");
         } else {
           this.message.set('');
-          this.errorMessage.set(err.error.message)
+          toast.error(err.error.message)
         }
       }
     }); 
@@ -101,21 +97,20 @@ export class PendingAdoptions implements OnInit{
     this.adoptionService.declineAdoption(adoptionId).subscribe({
       next: () => {
         this.message.set("Se ha rechazado la peticion de adopción.")
-        this.errorMessage.set('');
         // refrescamos los datos
         this.loadData();
       },
       error: (err:HttpErrorResponse) => {
         if (err.status === 0) {
           this.message.set('');
-          this.errorMessage.set('Error de conexion, vuelvelo a intentar más tarde');
+          toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
         } 
         if (err.status === 403) {
           this.auth.logout("/login");
 
         } else {
           this.message.set('');
-          this.errorMessage.set(err.error.message)
+          toast.error(err.error.message)
         }
       }
     });
@@ -126,21 +121,20 @@ export class PendingAdoptions implements OnInit{
     this.adoptionService.deleteAdoption(petId).subscribe({
       next: () => {
         this.message.set("Se ha eliminado la peticion de adopción.")
-        this.errorMessage.set('');
         // refrescamos los datos
         this.loadData();
       },
       error: (err:HttpErrorResponse) => {
         if (err.status === 0) {
           this.message.set('');
-          this.errorMessage.set('Error de conexion, vuelvelo a intentar más tarde');
+          toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
         } 
         if (err.status === 403) {
           this.auth.logout("/login");
 
         } else {
           this.message.set('');
-          this.errorMessage.set(err.error.message)
+          toast.error(err.error.message)
         }
       }
     });

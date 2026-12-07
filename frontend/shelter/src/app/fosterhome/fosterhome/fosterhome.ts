@@ -7,11 +7,11 @@ import { FosterhomeCard } from '../../fosterhome/fosterhome-card/fosterhome-card
 import { PetService } from '../../pet/pet-service';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ProvinceLabel } from '../dto/ProvinceLabel';
-import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
+import { toast } from 'ngx-sonner';
 
 @Component({
     selector: 'app-fosterhome',
-    imports: [FosterhomeCard, ReactiveFormsModule, ScrollTopOnError],
+    imports: [FosterhomeCard, ReactiveFormsModule],
     templateUrl: './fosterhome.html',
     styleUrl: './fosterhome.css',
 })
@@ -22,14 +22,12 @@ export class Fosterhome implements OnInit {
     petService = inject(PetService);
 
     fosterHomes = signal<FosterHomeDTO[]>([]);
-    // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
-    errorMessage = signal<string>('', { equal: () => false });
     loading = signal<boolean>(true);
     showAddForm = signal<boolean>(false);
 
     provinceSelect = Object.entries(ProvinceLabel).map(([v, l]) => ({ value: v, label: l }));
 
-    fosterHomeForm: FormGroup = new FormGroup({
+    fosterHomeForm = new FormGroup({
 
         name: new FormControl('', Validators.required),
 
@@ -46,10 +44,11 @@ export class Fosterhome implements OnInit {
             },
             error: (err: HttpErrorResponse) => {
                 if (err.status === 403) {
+                    toast.warning("Ha caducado la sesión");
                     this.auth.logout("/login");
                 } else {
                     this.loading.set(false);
-                    this.errorMessage.set(err.error.message);
+                    toast.error(err.error.message);
                 }
             }
         });
@@ -67,9 +66,13 @@ export class Fosterhome implements OnInit {
                 },
                 error: (err: HttpErrorResponse) => {
                     if (err.status === 0) {
-                        this.errorMessage.set("Error de conexion, vuelvelo a intentar");
+                        toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
+                    }
+                    if (err.status == 403) {
+                        toast.warning("Ha caducado la sesión");
+                        this.auth.logout("/login");
                     } else {
-                        this.errorMessage.set(err.error.message);
+                        toast.error(err.error.message);
                     }
                 }
             });
@@ -84,9 +87,13 @@ export class Fosterhome implements OnInit {
                 next: () => { this.fosterHomes.set(this.fosterHomes().filter(f => f.id !== fosterHomeId)) },
                 error: (err: HttpErrorResponse) => {
                     if (err.status === 0) {
-                        this.errorMessage.set("Error de conexion, vuelvelo a intentar");
+                        toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
+                    }
+                    if (err.status == 403) {
+                        toast.warning("Ha caducado la sesión");
+                        this.auth.logout("/login");
                     } else {
-                        this.errorMessage.set(err.error.message);
+                        toast.error(err.error.message);
                     }
                 }
             });
@@ -96,21 +103,31 @@ export class Fosterhome implements OnInit {
     // Pequeño formulario de creacion de casas de acogida
     onCreateFosterHome() {
 
-        if (!this.fosterHomeForm.valid) {
-            this.errorMessage.set("Los datos del hogar no son correctos");
+        if (!this.fosterHomeForm.controls.name.valid) {
+            toast.error("Tienes que indicar un nombre");
             return;
         }
-        this.errorMessage.set('');
 
-        this.fosterHomeService.createFosterHome(this.fosterHomeForm.getRawValue()).subscribe({
+        if (!this.fosterHomeForm.controls.province.valid) {
+            toast.error("Tienes que indicar la provincia");
+            return;
+        }
+
+        const fosterHome : FosterHomeDTO = {name: this.fosterHomeForm.controls.name.value!, province: this.fosterHomeForm.controls.province.value!}
+
+        this.fosterHomeService.createFosterHome(fosterHome).subscribe({
             next: (data: FosterHomeDTO) => {
                 this.fosterHomes.update(list => [...list, data]);
             },
             error: (err: HttpErrorResponse) => {
                 if (err.status === 0) {
-                    this.errorMessage.set('Error de conexion, revisa si tienes internet');
+                    toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
+                }
+                if (err.status == 403) {
+                    toast.warning("Ha caducado la sesión");
+                    this.auth.logout("/login");
                 } else {
-                    this.errorMessage.set(err.error.message);
+                    toast.error(err.error.message);
                 }
             }
         })

@@ -4,11 +4,11 @@ import { AdoptionService } from '../adoption-service';
 import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import { AuthService } from '../../user/auth-service';
 import { AdoptionGrid } from '../adoption-grid/adoption-grid';
-import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
+import { toast } from 'ngx-sonner';
 
 @Component({
     selector: 'app-adoption-history',
-    imports: [AdoptionGrid, ScrollTopOnError],
+    imports: [AdoptionGrid],
     templateUrl: './adoption-history.html',
     styleUrl: './adoption-history.css',
 })
@@ -18,8 +18,7 @@ export class AdoptionHistory implements OnInit {
     authService: AuthService = inject(AuthService);
 
     closedAdoptions = signal<AdoptionDTO[]>([]);
-    // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
-    errorMessage = signal<string>('', { equal: () => false });
+    error: boolean = false;
     loading = signal<boolean>(true);
 
     ngOnInit(): void {
@@ -32,14 +31,17 @@ export class AdoptionHistory implements OnInit {
             error: (err: HttpErrorResponse) => {
                 if (err.status === 0) {
                     this.loading.set(false);
-                    this.errorMessage.set("Error de conexion vuelve a intentarlo mas tarde");
+                    this.error = true
+                    toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
                     return;
                 }
                 if (err.status === 403) {
+                    toast.warning("Ha caducado la sesión");
                     this.authService.logout("/login");
                 }
                 this.loading.set(false);
-                this.errorMessage.set("Ha ocurrido un error cargando los datos");
+                toast.error("Ha ocurrido un error cargando los datos");
+                this.error = true;
             }
         });
     }

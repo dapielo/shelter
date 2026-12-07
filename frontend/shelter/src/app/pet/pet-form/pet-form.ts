@@ -10,11 +10,11 @@ import { PetDTO } from '../dto/PetDTO';
 import { environment } from '../../../environments/environment';
 import { FosterHomeService } from '../../fosterhome/foster-home-service';
 import { FosterHomeDTO } from '../../fosterhome/dto/FosterHomeDTO';
-import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
+import { toast } from 'ngx-sonner';
 
 @Component({
     selector: 'app-pet-form',
-    imports: [ReactiveFormsModule, ScrollTopOnError],
+    imports: [ReactiveFormsModule],
     templateUrl: './pet-form.html',
     styleUrl: './pet-form.css',
 })
@@ -52,8 +52,6 @@ export class PetForm implements OnInit {
     });
 
     imageClientPath = signal<File | null>(null);
-    // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
-    errorMessage = signal<string>('', { equal: () => false });
 
     onImageSelected(target: HTMLInputElement) {
         this.imageClientPath.set(target.files?.[0] ?? null); // el value del input es el string con la ruta, la imagen se captura con la propiedad files que es un array
@@ -81,13 +79,14 @@ export class PetForm implements OnInit {
                 },
                 error: (err: HttpErrorResponse) => {
                     if (err.status === 0) {
-                        this.errorMessage.set("Error de conexion, vuelve a intetarlo cuando tengas conexión");
+                        toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
                         return;
                     }
                     if (err.status === 403) {
+                        toast.warning("Ha caducado la sesión")
                         this.authService.logout("/login");
                     } else {
-                        this.errorMessage.set(err.error.message);
+                        toast.error(err.error.message);
                     }
                 }
             });
@@ -99,13 +98,14 @@ export class PetForm implements OnInit {
                 },
                 error: (err: HttpErrorResponse) => {
                     if (err.status === 0) {
-                        this.errorMessage.set("Error de conexion, vuelve a intetarlo cuando tengas conexión");
+                        toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
                         return;
                     }
                     if (err.status === 403) {
+                        toast.warning("Ha caducado la sesión")
                         this.authService.logout("/login");
                     } else {
-                        this.errorMessage.set(err.error.message);
+                        toast.error(err.error.message);
                     }
                 }
             })
@@ -121,7 +121,7 @@ export class PetForm implements OnInit {
     onSubmit() {
 
         if (!this.petForm.valid) {
-            this.errorMessage.set('El nombre y la especie son obligatorios');
+            toast.error('El nombre y la especie son obligatorios');
             return;
         }
 
@@ -145,14 +145,14 @@ export class PetForm implements OnInit {
                 next: () => { this.router.navigate(["fosterhome"]) },
                 error: (err: HttpErrorResponse) => {
                     if (err.status === 0) {
-                        this.errorMessage.set("No tienes conexion a internet, vuelve a intentarlo");
+                        toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
                         return;
                     }
                     if (err.status === 403) {
                         this.authService.logout("/login");
                         return
                     }
-                    this.errorMessage.set(err.error?.message ?? "No se ha podido registar la mascota");
+                    toast.error(err.error?.message ?? "No se ha podido registrar la mascota");
                 }
             });
 
@@ -166,14 +166,14 @@ export class PetForm implements OnInit {
                 next: () => { this.router.navigate(["fosterhome"]) },
                 error: (err: HttpErrorResponse) => {
                     if (err.status === 0) {
-                        this.errorMessage.set("No tienes conexion a internet, vuelve a intentarlo");
+                        toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
                         return;
                     }
                     if (err.status === 403) {
                         this.authService.logout("/login");
                         return
                     }
-                    this.errorMessage.set(err.error?.message ?? "No se ha podido registar la mascota");
+                    toast.error(err.error?.message ?? "No se ha podido registrar la mascota");
                 }
             });
         }

@@ -6,11 +6,11 @@ import { FosterHomeDTO } from '../dto/FosterHomeDTO';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../user/auth-service';
 import { Router } from '@angular/router';
-import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
+import { toast } from 'ngx-sonner';
 
 @Component({
     selector: 'app-edit-fosterhome',
-    imports: [ReactiveFormsModule, ScrollTopOnError],
+    imports: [ReactiveFormsModule],
     templateUrl: './edit-fosterhome.html',
     styleUrl: './edit-fosterhome.css',
 })
@@ -25,8 +25,6 @@ export class EditFosterhome implements OnInit {
     // Lo capturo de la ruta
     fosterhomeId = input.required();
     currentFosterHome = signal<FosterHomeDTO | null>(null);
-    // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
-    errorMessage = signal<string>('', { equal: () => false });
 
     fosterhomeForm = new FormGroup({
 
@@ -46,14 +44,15 @@ export class EditFosterhome implements OnInit {
             },
             error: (err: HttpErrorResponse) => {
                 if (err.status === 0) {
-                    this.errorMessage.set('No tienes conexion a internet, intentalo de nuevo mas tarde');
+                    toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
                     return;
                 }
                 if (err.status === 403) {
+                    toast.warning("Ha caducado la sesión")
                     this.authService.logout("/login");
                     return;
                 } else {
-                    this.errorMessage.set(err.error?.message ?? 'No se han podido cargar los datos');
+                    toast.error(err.error?.message ?? 'No se han podido cargar los datos');
                     return;
                 }
             }
@@ -63,7 +62,7 @@ export class EditFosterhome implements OnInit {
     onSubmit() {
 
         if (this.fosterhomeForm.invalid) {
-            this.errorMessage.set("Ambos campos son oligatorios");
+            toast.error("Ambos campos son obligatorios");
             return;
         }
 
@@ -87,13 +86,14 @@ export class EditFosterhome implements OnInit {
             },
             error: (err: HttpErrorResponse) => {
                 if (err.status === 0) {
-                    this.errorMessage.set("No tienes conexion a internet, intentalo de nuevo más tarde.");
+                    toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
                 }
                 if (err.status === 403) {
+                    toast.warning("Ha caducado la sesión")
                     this.authService.logout("/login");
                     return;
                 } else {
-                    this.errorMessage.set(err.error.message ?? 'No se ha podido completar la solicitud');
+                    toast.error(err.error.message ?? 'No se ha podido completar la solicitud');
                 }
             }
         })

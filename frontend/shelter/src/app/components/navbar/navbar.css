@@ -107,16 +107,22 @@
         justify-content: center;
     }
 
-    .user-bar {
+    .session {
         display: none;
+    }
+
+    .user-bar {
+        margin-left: 10px;
+        width: auto;
     }
 }
 
-@media (max-width:800px) {
+@media (max-width:850px) {
     
     .navbar-bar a {
-        margin: 0px 8px;
+        margin: 0px 5px;
         padding: 0px;
+        font-size: 1rem;
     }
 }
 

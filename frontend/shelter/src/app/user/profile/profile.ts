@@ -6,11 +6,11 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { UserService } from '../user-service';
 import { UserUpdateDTO } from '../dto/UserUpdateDTO';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
+import { toast } from 'ngx-sonner';
 
 @Component({
     selector: 'app-profile',
-    imports: [ReactiveFormsModule, RouterLink, ScrollTopOnError],
+    imports: [ReactiveFormsModule, RouterLink],
     templateUrl: './profile.html',
     styleUrl: './profile.css',
 })
@@ -21,20 +21,26 @@ export class Profile implements OnInit {
     router: Router = inject(Router);
     apikey = signal<string>('');
 
-    // No validamos nada excepto la contraseña, porque es el endpoint es un patch, solo enviamos la info que queremos cambiar, la contaseña si, poruqe vamos a pedir 
-    // al usuario que envie la contraseña si hace algún cambio para verificar que ha sido el.
+    // El endpoint es un patch, solo enviamos la info que queremos cambiar, por eso los campos no son obligatorios excepto la contraseña actual, que la pedimos
+    // para verificar que ha sido el usuario. minLength, maxLength y pattern no saltan con el campo vacio, asi que solo validan si se escribe algo.
     userForm = new FormGroup({
 
         email: new FormControl(''),
-        username: new FormControl(''),
+        username: new FormControl('', [
+            Validators.minLength(2),
+            Validators.maxLength(30),
+            // Tiene que empezar por una letra (\p{L} acepta tambien tildes y la ñ)
+            Validators.pattern(/^\p{L}/u)
+        ]),
         password: new FormControl('', Validators.required),
-        newPassword: new FormControl(''),
+        newPassword: new FormControl('', [
+            Validators.minLength(8),
+            Validators.maxLength(30)
+        ]),
         passwordVerification: new FormControl('')
 
     });
 
-    // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
-    errorMessage = signal<string>('', { equal: () => false });
 
     ngOnInit() {
 
@@ -50,15 +56,25 @@ export class Profile implements OnInit {
 
     onSubmit() {
 
-        // Si el formulario sale como invalido es poruqe no se ha metido la contraseña, volvemos
+        if (this.userForm.controls.username.invalid) {
+            toast.error("El nombre de usuario tiene que empezar por una letra y tener entre 2 y 30 caracteres");
+            return;
+        }
+
+        if (this.userForm.controls.newPassword.invalid) {
+            toast.error("La contraseña nueva tiene que tener entre 8 y 30 caracteres");
+            return;
+        }
+
+        // Si llega aqui invalido es porque no se ha metido la contraseña actual, volvemos
         if (this.userForm.invalid) {
-            this.errorMessage.set("Tienes que introducir la contraseña para guardar los cambios");
+            toast.error("Tienes que introducir la contraseña para guardar los cambios");
             return;
         }
 
         // Si las contraseñas nuevas no coinciden, volvemos
         if (this.userForm.controls.newPassword.value !== this.userForm.controls.passwordVerification.value) {
-            this.errorMessage.set("Las contraseñas no coinciden");
+            toast.error("Las contraseñas no coinciden");
             return;
         }
 
@@ -69,19 +85,19 @@ export class Profile implements OnInit {
         this.userService.editUser(userUpdate).subscribe({
             next: (data: UserSession) => {
                 this.auth.saveSession(data);
-                this.errorMessage.set('');
                 this.router.navigate(["/"]);
             },
             error: (err: HttpErrorResponse) => {
                 if (err.status === 0) {
-                    this.errorMessage.set("No tienes conexion a internet, vuelve a intentarlo más tarde.");
+                    toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
                     return;
                 }
                 if (err.status === 403) {
+                    toast.warning("Ha caducado la sesión")
                     this.auth.logout("/login");
                     return;
                 }
-                this.errorMessage.set(err.error?.message ?? 'No se ha podido realizar la solicitud');
+                toast.error(err.error?.message ?? 'No se ha podido realizar la solicitud');
             }
         })
     }

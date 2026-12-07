@@ -1,9 +1,5 @@
 <h1>Buscador de mascotas</h1>
 
-@if (errorMessage()) {
-    <div class="errorMessage visible" [appScrollTopOnError]="errorMessage">{{ errorMessage() }}</div>
-}
-
 <div class="form">
 
     <form action="" [formGroup]="searchForm" (submit)="onSubmit()">

@@ -15,12 +15,34 @@
     box-shadow: 3px 3px 3px var(--color-box-shadow);
 }
 .grid-card{
+    display: flex;
+    justify-self: center;
     border-radius: 10px;
     transition: transform 0.5s, box-shadow 0.5s
 }
 
-@media (max-width: 600px) {
+@media (max-width: 930px) {
+
+    .grid-card {
+        width: 70%;
+    }
+
+}
+
+@media (max-width: 630px) {
+
     .grid {
         padding: 10px 5px;   /* en vez de 20px por todos lados */
+    }
+
+    .grid-card {
+        width: 90%;
+    }
+}
+
+@media (max-width: 460px) {
+
+    .grid-card {
+        width: 100%;
     }
 }

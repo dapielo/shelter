@@ -4,7 +4,12 @@
     <h1>BIENVENIDO A SHELTER</h1>
     <h2>Hay un compañero de viaje esperando por ti </h2>
     <!-- La carpeta public la sirve angular al navegador directamente en la raiz de la web -->
-    <img class="banner" src="images/banner2_sepia.png" alt="Perro y gato conviviendo en armonía">
+    <picture>
+        <!-- Por debajo de 700px usa banner1 -->
+        <source media="(max-width: 700px)" srcset="images/banner3.jpg">
+        <!-- Si no se cumple ningún source, usa el img -->
+        <img class="banner" src="images/banner2.png" alt="Perro y gato conviviendo en armonía">
+    </picture>
 
     <h3>Nuestros veteranos de shelter están esperando por alguien como tu.</h3>
 

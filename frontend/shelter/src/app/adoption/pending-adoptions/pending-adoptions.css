@@ -14,17 +14,6 @@ h2{
     font-style: italic;
     justify-self: center;
 }
-.errorMessage {
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-inline: auto;
-    margin-top: 40px;
-    color: var(--color-error-message);
-}
-.visible {
-    animation: 1s float ease;
-}
-
 
 @media (max-width: 750px) {
 
@@ -32,7 +21,7 @@ h2{
         margin-top: 20px;
     }
 
-    .body {
-        width: 90%;
+    body {
+        width: 80%;
     }
 }

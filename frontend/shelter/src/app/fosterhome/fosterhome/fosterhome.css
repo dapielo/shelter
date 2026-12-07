@@ -3,19 +3,6 @@ h1{
     margin-top: 20px;
     text-align: center;
 }
-.error {
-    margin-top: 30px;
-    min-height: 20px;
-    display: flex;
-    justify-content: center;
-    color: var(--color-error-message);
-    font-weight: bold;
-    font-size: 20px;
-    margin-bottom: 30px;
-}
-.visible {
-    animation: 1s float ease;
-}
 .form {
     margin-inline: auto;
     justify-self: center;
@@ -79,4 +66,9 @@ h1{
         height: 25px;
         box-sizing: border-box;
     }
+
+    .card {
+        
+    }
+
 }

@@ -1,7 +1,5 @@
 <h1>Modificar datos de usuario</h1>
 
-<div class="errorMessage" [appScrollTopOnError]="errorMessage" [class.visible]="errorMessage()"> {{errorMessage()}} </div>
-
 <div class="form">
 
     <form (submit)="onSubmit()" [formGroup]="userForm">
@@ -52,16 +50,18 @@
             </div>
         </div>
 
-        <div class="form-row">
-            <div class="buttons">
-                <button type="submit" class="button button-green">Generar clave API</button>
+        <!--
+            <div class="form-row">
+                <div class="buttons">
+                    <button type="submit" class="button button-green">Generar clave API</button>
+                </div>
             </div>
-        </div>
-
-        <div class="form-row apikey-field" [class.visible]="apikey()">
-            <p><strong>Clave de la api (no se volvera a mostrar, puedes resetearla en cualquier momento):</strong></p>
-            <p> {{apikey()}} </p>
-        </div>
+            
+            <div class="form-row apikey-field" [class.visible]="apikey()">
+                <p><strong>Clave de la api (no se volvera a mostrar, puedes resetearla en cualquier momento):</strong></p>
+                <p> {{apikey()}} </p>
+            </div>
+        -->
 
     </form>
 </div>

@@ -4,10 +4,6 @@
 } @else {
     <div class="body">
 
-    @if (errorMessage()) {
-        <div class="errorMessage visible" [appScrollTopOnError]="errorMessage">{{ errorMessage() }}</div>
-    }
-
     @if (adoptionsAsOwner().length === 0) {
         <h2>Nada que mostrar</h2>
     } @else {

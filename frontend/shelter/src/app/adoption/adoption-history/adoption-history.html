@@ -9,9 +9,8 @@
         @if (closedAdoptions()) {
             <app-adoption-grid [adoptions]="closedAdoptions()" buttonType=""/>
         } @else {
-            @if (errorMessage()) {
-                <div class="errorMessage" [appScrollTopOnError]="errorMessage"> {{errorMessage()}} </div>
-            } @else {
+            
+            @if (!error) {
                 <h2>Nada que mostrar</h2>
             }
         }

@@ -9,11 +9,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PetService } from '../pet-service';
 import { Observable } from 'rxjs';
-import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
+import { toast } from 'ngx-sonner';
 
 @Component({
     selector: 'app-search-form',
-    imports: [ReactiveFormsModule, PetGrid, ScrollTopOnError],
+    imports: [ReactiveFormsModule, PetGrid],
     templateUrl: './search-form.html',
     styleUrl: './search-form.css',
 })
@@ -29,8 +29,6 @@ export class SearchForm implements OnInit {
 
     pets = signal<PetDTO[]>([]);
     message = signal<string>("Selecciona los filtros de búsqueda y pulsa en Buscar");
-    // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
-    errorMessage = signal<string>('', { equal: () => false });
     speciesParam = signal<string>('');
 
     searchForm = new FormGroup({
@@ -57,9 +55,12 @@ export class SearchForm implements OnInit {
                     },
                     error: (err: HttpErrorResponse) => {
                         if (err.status === 0) {
-                            this.errorMessage.set('No se ha podido establecer la conexion, comprueba la conexion a internet');
+                            toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
+                        } 
+                        if (err.status < 500) {
+                            toast.error('El recurso no existe');
                         } else {
-                            this.errorMessage.set('Error en el servidor, vuelve a intentaro mas tarde.')
+                            toast.error('Error en el servidor, vuelve a intentarlo más tarde.')
                         }
                     }
                 });
@@ -70,7 +71,7 @@ export class SearchForm implements OnInit {
     onSubmit() {
 
         if (!this.searchForm.valid) {
-            this.errorMessage.set("Tienes que indicar la provincia.");
+            toast.error("Tienes que indicar la provincia.");
             return;
         }
 
@@ -95,15 +96,14 @@ export class SearchForm implements OnInit {
                 // Si la lista viene vacia lo indicamos en el mensaje y borramos el mensaje e error si estaba 
                 if (this.pets().length === 0) {
                     this.message.set("No hay resultados que coincidan con la búsqueda.");
-                    this.errorMessage.set('');
                 }
 
             },
             error: (err: HttpErrorResponse) => {
                 if (err.status === 0) {
-                    this.errorMessage.set("Error: comprueba si tienes conexion a internet")
+                    toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
                 } else {
-                    this.errorMessage.set(err.error.message);
+                    toast.error(err.error.message);
                 }
             }
         });

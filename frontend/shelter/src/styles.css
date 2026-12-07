@@ -5,6 +5,11 @@
     box-sizing: border-box;
 }
 
+.body {
+    margin: 0;
+}
+
+
 :root{
     --text-color: black;
     --color-background: #fafafa;
@@ -82,18 +87,6 @@ body{
     color: white;
     background-color: var(--color-red); 
     cursor: pointer;
-}
-.errorMessage {
-    color: var(--color-error-message);
-    font-weight: 600;
-    margin-bottom:20px;
-    margin-top: 20px;
-    min-height: 30px;
-    justify-self: center;
-    font-size: 1.5rem;
-}
-.visible {
-    animation: 1s float ease ;
 }
 
 @keyframes focus {

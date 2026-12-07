@@ -3,20 +3,6 @@ h1{
     width: fit-content;
     margin-top: 60px;
 }
-.error {
-    margin-top: 30px;
-    min-height: 20px;
-    display: flex;
-    justify-content: center;
-    color: var(--color-error-message);
-    font-weight: bold;
-    font-size: 20px;
-    height: 30px;
-    margin-bottom: 20px;
-}
-.visible {
-    animation: float 0.5s ease forwards;
-}
 .form form {
     display: flex;
     flex-direction: column;

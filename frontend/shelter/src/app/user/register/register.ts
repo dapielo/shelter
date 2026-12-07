@@ -4,19 +4,17 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { UserSession } from '../dto/UserSession';
 import { Router } from '@angular/router';
 import { RegisterDTO } from '../dto/RegisterDTO';
-import { ScrollTopOnError } from '../../shared/scroll-top-on-error';
+import { toast } from 'ngx-sonner';
 
 @Component({
     selector: 'app-register',
-    imports: [ReactiveFormsModule, ScrollTopOnError],
+    imports: [ReactiveFormsModule],
     templateUrl: './register.html',
     styleUrl: './register.css',
 })
 export class Register {
 
     authService = inject(AuthService);
-    // equal: () => false -> cada set cuenta como cambio, para que la directiva haga scroll aunque se repita el mismo error
-    errorMessage = signal<string>('', { equal: () => false });
     router = inject(Router)
 
     formRegister = new FormGroup({
@@ -27,19 +25,22 @@ export class Register {
         ]),
 
         username: new FormControl('', [
-            Validators.maxLength(20),
+            Validators.minLength(2),
+            Validators.maxLength(30),
+            // Tiene que empezar por una letra (\p{L} acepta tambien tildes y la ñ)
+            Validators.pattern(/^\p{L}/u),
             Validators.required
         ]),
 
         password: new FormControl('', [
             Validators.minLength(8),
-            Validators.maxLength(20),
+            Validators.maxLength(30),
             Validators.required
         ]),
 
         passwordVerification: new FormControl('', [
             Validators.minLength(8),
-            Validators.maxLength(20),
+            Validators.maxLength(30),
             Validators.required
         ])
     });
@@ -50,17 +51,17 @@ export class Register {
         if (!this.formRegister.valid) {
 
             if (this.formRegister.controls.email.invalid) {
-                this.errorMessage.set("El email tiene un formato inválido");
+                toast.error("El email tiene un formato inválido");
                 return;
             }
 
             if (this.formRegister.controls.username.invalid) {
-                this.errorMessage.set("El nombre de usuario no es correcto");
+                toast.error("El nombre de usuario tiene que empezar por una letra y tener entre 2 y 30 caracteres");
                 return;
             }
             
             if (this.formRegister.controls.password.invalid) {
-                this.errorMessage.set("La contraseña no tiene la longitud esperada");
+                toast.error("La contraseña tiene que tener entre 8 y 30 caracteres");
                 return;
             }
 
@@ -68,12 +69,12 @@ export class Register {
         }
 
         if (!this.passwordMatches()) {
-            this.errorMessage.set("Las contraseñas no coinciden");
+            toast.error("Las contraseñas no coinciden");
             return;
         }
 
         if (this.formRegister.controls.username.value?.trim().length === 0){
-            this.errorMessage.set("El nombre de usuario no puede estar vacío");
+            toast.error("El nombre de usuario no puede estar vacío");
             return;
         }
 
@@ -91,7 +92,7 @@ export class Register {
                 this.router.navigate(["/"]);
             },
             error: (err) => {
-                this.errorMessage.set(err.error.message);
+                toast.error(err.error.message);
             }
         })
     }

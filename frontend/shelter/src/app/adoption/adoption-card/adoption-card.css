@@ -84,7 +84,6 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         padding: 10px;
-        width: 70%;
     }
 
     .buttons {
@@ -100,14 +99,16 @@
         align-items: center;
         text-align: center;
         gap: 0px;
+        padding: 10px;
     }
 
     .card-info {
         grid-template-columns: 1fr 1fr;
+        gap: 5px;
     }
     
     .buttons {
-        margin-top: 5px;
+        margin-top: 15px;
         flex-direction: row;
     }
 
@@ -130,15 +131,9 @@
     .info-item.buttons {
         margin-top: 10px;
     }
-}
-
-@media (max-width: 420px) {
 
     .buttons {
         flex-direction: column;
     }
-
-    .card-info {
-        width: 100%;
-    }
+    
 }
