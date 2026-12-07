@@ -24,8 +24,8 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
       MAIL.PASSWORD: ${MAIL_PASSWORD}
       CRYPTO_SEED: ${CRYPTO_SEED}
-      admin.email: ${admin.email}
-      admin.password: ${admin.password}
+      admin.email: ${ADMIN_EMAIL}
+      admin.password: ${ADMIN_PASSWORD}
 
     volumes:
       - uploads:/app/uploads
