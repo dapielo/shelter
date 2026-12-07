@@ -4,12 +4,20 @@
 *, *::after, *::before {
     box-sizing: border-box;
 }
-
 .body {
     margin: 0;
 }
-
-
+.toast {
+    font-size: 1.3em !important;
+}
+.toast [data-icon] {
+    width: 1.5em !important;
+    height: 1.5em !important;
+}
+.toast [data-icon] svg {
+    width: 130% !important;
+    height: 130% !important;
+}
 :root{
     --text-color: black;
     --color-background: #fafafa;

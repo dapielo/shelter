@@ -83,7 +83,7 @@ export class PetForm implements OnInit {
                         return;
                     }
                     if (err.status === 403) {
-                        toast.warning("Ha caducado la sesión")
+                        toast.warning("Ha caducado la sesión");
                         this.authService.logout("/login");
                     } else {
                         toast.error(err.error.message);
@@ -102,7 +102,7 @@ export class PetForm implements OnInit {
                         return;
                     }
                     if (err.status === 403) {
-                        toast.warning("Ha caducado la sesión")
+                        toast.warning("Ha caducado la sesión");
                         this.authService.logout("/login");
                     } else {
                         toast.error(err.error.message);
@@ -149,8 +149,9 @@ export class PetForm implements OnInit {
                         return;
                     }
                     if (err.status === 403) {
+                        toast.warning("Ha caducado la sesión");
                         this.authService.logout("/login");
-                        return
+                        return;
                     }
                     toast.error(err.error?.message ?? "No se ha podido registrar la mascota");
                 }
@@ -170,8 +171,9 @@ export class PetForm implements OnInit {
                         return;
                     }
                     if (err.status === 403) {
+                        toast.warning("Ha caducado la sesión");
                         this.authService.logout("/login");
-                        return
+                        return;
                     }
                     toast.error(err.error?.message ?? "No se ha podido registrar la mascota");
                 }

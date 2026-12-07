@@ -1,5 +1,6 @@
 import { Component, computed, effect, inject, input, OnDestroy, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 import { PetService } from '../../pet/pet-service';
 import { PetDTO } from '../dto/PetDTO';
 import { SpeciesLabel } from '../dto/SpeciesLabels';
@@ -54,8 +55,13 @@ export class PetInfo implements OnInit, OnDestroy {
             next: (data) => {
                 this.pet.set(data);
             },
-            error: (err) => {
-                toast.error(err.error.message);
+            // El GET de mascotas es publico (no requiere token), por eso aqui no se comprueba el 403
+            error: (err: HttpErrorResponse) => {
+                if (err.status === 0) {
+                    toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
+                } else {
+                    toast.error(err.error?.message ?? "No se ha podido cargar la mascota");
+                }
             }
         });
     }
@@ -108,9 +114,16 @@ export class PetInfo implements OnInit, OnDestroy {
                 toast.success("La adopción se ha iniciado. Se te va a redirigir a tu listado de adopciones.");
                 this.router.navigate(["/adoption", "pending"]);
             },
-            error: (err) => {
+            error: (err: HttpErrorResponse) => {
                 this.sendingAdoption.set(false);
-                toast.error("No se ha podido iniciar la adopción: " + (err.error?.message ?? "no se ha podido conectar con el servidor"));
+                if (err.status === 0) {
+                    toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
+                } else if (err.status === 403) {
+                    toast.warning("Ha caducado la sesión");
+                    this.auth.logout("/login");
+                } else {
+                    toast.error("No se ha podido iniciar la adopción: " + (err.error?.message ?? "inténtalo de nuevo más tarde"));
+                }
             }
         });
     }

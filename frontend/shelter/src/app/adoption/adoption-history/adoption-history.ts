@@ -38,6 +38,7 @@ export class AdoptionHistory implements OnInit {
                 if (err.status === 403) {
                     toast.warning("Ha caducado la sesión");
                     this.authService.logout("/login");
+                    return;
                 }
                 this.loading.set(false);
                 toast.error("Ha ocurrido un error cargando los datos");

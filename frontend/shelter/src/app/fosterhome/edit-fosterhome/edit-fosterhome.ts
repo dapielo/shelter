@@ -48,7 +48,7 @@ export class EditFosterhome implements OnInit {
                     return;
                 }
                 if (err.status === 403) {
-                    toast.warning("Ha caducado la sesión")
+                    toast.warning("Ha caducado la sesión");
                     this.authService.logout("/login");
                     return;
                 } else {
@@ -87,9 +87,8 @@ export class EditFosterhome implements OnInit {
             error: (err: HttpErrorResponse) => {
                 if (err.status === 0) {
                     toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
-                }
-                if (err.status === 403) {
-                    toast.warning("Ha caducado la sesión")
+                } else if (err.status === 403) {
+                    toast.warning("Ha caducado la sesión");
                     this.authService.logout("/login");
                     return;
                 } else {

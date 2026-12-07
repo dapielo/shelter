@@ -39,8 +39,7 @@ export class PendingAdoptions implements OnInit{
         if (err.status === 403) {
           toast.warning("Ha caducado la sesión");
           this.auth.logout("/login");
-        } 
-        if (err.status === 0) {
+        } else if (err.status === 0) {
           this.loadingOwner.set(false);
           toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
         }else {
@@ -56,10 +55,10 @@ export class PendingAdoptions implements OnInit{
         this.loadingAdopter.set(false);
       },
       error: (err: HttpErrorResponse) => {
+        // Sin toast: si caduca el token fallan las dos peticiones y el aviso ya lo saca la de arriba
         if (err.status === 403) {
           this.auth.logout("/login");
-        }
-        if (err.status === 0) {
+        } else if (err.status === 0) {
           this.loadingAdopter.set(false);
           toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
         }else {
@@ -82,8 +81,8 @@ export class PendingAdoptions implements OnInit{
         if (err.status === 0) {
           this.message.set('');
           toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
-        } 
-        if (err.status === 403) {
+        } else if (err.status === 403) {
+          toast.warning("Ha caducado la sesión");
           this.auth.logout("/login");
         } else {
           this.message.set('');
@@ -104,10 +103,9 @@ export class PendingAdoptions implements OnInit{
         if (err.status === 0) {
           this.message.set('');
           toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
-        } 
-        if (err.status === 403) {
+        } else if (err.status === 403) {
+          toast.warning("Ha caducado la sesión");
           this.auth.logout("/login");
-
         } else {
           this.message.set('');
           toast.error(err.error.message)
@@ -128,10 +126,9 @@ export class PendingAdoptions implements OnInit{
         if (err.status === 0) {
           this.message.set('');
           toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
-        } 
-        if (err.status === 403) {
+        } else if (err.status === 403) {
+          toast.warning("Ha caducado la sesión");
           this.auth.logout("/login");
-
         } else {
           this.message.set('');
           toast.error(err.error.message)

@@ -93,7 +93,7 @@ export class Profile implements OnInit {
                     return;
                 }
                 if (err.status === 403) {
-                    toast.warning("Ha caducado la sesión")
+                    toast.warning("Ha caducado la sesión");
                     this.auth.logout("/login");
                     return;
                 }

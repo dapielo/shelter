@@ -46,9 +46,12 @@ export class Fosterhome implements OnInit {
                 if (err.status === 403) {
                     toast.warning("Ha caducado la sesión");
                     this.auth.logout("/login");
+                } else if (err.status === 0) {
+                    this.loading.set(false);
+                    toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
                 } else {
                     this.loading.set(false);
-                    toast.error(err.error.message);
+                    toast.error(err.error?.message ?? "No se han podido cargar los hogares");
                 }
             }
         });
@@ -67,8 +70,7 @@ export class Fosterhome implements OnInit {
                 error: (err: HttpErrorResponse) => {
                     if (err.status === 0) {
                         toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
-                    }
-                    if (err.status == 403) {
+                    } else if (err.status === 403) {
                         toast.warning("Ha caducado la sesión");
                         this.auth.logout("/login");
                     } else {
@@ -88,8 +90,7 @@ export class Fosterhome implements OnInit {
                 error: (err: HttpErrorResponse) => {
                     if (err.status === 0) {
                         toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
-                    }
-                    if (err.status == 403) {
+                    } else if (err.status === 403) {
                         toast.warning("Ha caducado la sesión");
                         this.auth.logout("/login");
                     } else {
@@ -122,8 +123,7 @@ export class Fosterhome implements OnInit {
             error: (err: HttpErrorResponse) => {
                 if (err.status === 0) {
                     toast.error("No se ha podido conectar con el servidor. Comprueba tu conexión");
-                }
-                if (err.status == 403) {
+                } else if (err.status === 403) {
                     toast.warning("Ha caducado la sesión");
                     this.auth.logout("/login");
                 } else {
