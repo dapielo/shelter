@@ -84,12 +84,13 @@
     }
 
     .item-pet {
-        width: 100%;
+        width: 70%;
     }
 
     .card-item{
         flex-direction: column;
         width: 100%;
+        align-items: center;
     }
 
     .item-buttons {
@@ -102,7 +103,7 @@
     }
 
     .petcard {
-        width: 70%;
+        width: 100%;
         justify-self: center;
     }
 }
