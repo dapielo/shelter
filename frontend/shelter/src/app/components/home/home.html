@@ -2,24 +2,25 @@
 <div class="body">
 
     <h1>BIENVENIDO A SHELTER</h1>
-    <h2>Hay un compañero de viaje esperando por ti </h2>
     <!-- La carpeta public la sirve angular al navegador directamente en la raiz de la web -->
-    <picture>
-        <!-- Por debajo de 700px usa banner1 -->
-        <source media="(max-width: 700px)" srcset="images/banner3.jpg">
-        <!-- Si no se cumple ningún source, usa el img -->
-        <img class="banner" src="images/banner2.png" alt="Perro y gato conviviendo en armonía">
-    </picture>
+    <!-- La foto con la frase encima -->
+    <div class="hero">
+        <picture>
+            <!-- En pantallas de movil (hasta 700px) salen los gatos, en vertical -->
+            <source media="(max-width: 700px)" srcset="images/gatos.jpg">
+            <!-- En el resto, los perros en el balcon -->
+            <img class="banner" src="images/banner-balcon.jpg" alt="Perros y gatos esperando un hogar">
+        </picture>
+        <h2 class="hero-text">Hay un compañero de viaje esperando por ti</h2>
+    </div>
 
-    <h3>Nuestros veteranos de shelter están esperando por alguien como tu.</h3>
+    <h3>Entre nosotros puede estar tu próximo mejor amigo.</h3>
 
     @if(pets()) {
         <app-pet-grid [pets]="pets().slice(0,6)"></app-pet-grid>
     } @else {
         <div>No se ha podido cargar la lista de veteranos.</div>
     }
-
-    <h3>Elige un bando, y conoce al resto del equipo... </h3>
 
     <div class="filter">
         <div class="filter-catdog" routerLink="/pet/search" [queryParams]="{species: 'DOG'}">

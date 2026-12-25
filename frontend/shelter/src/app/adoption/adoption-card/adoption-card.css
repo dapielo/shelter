@@ -1,37 +1,61 @@
 :host {
     --border-color: rgb(99, 79, 39);
     --background-color: #fafafa;
+    --alto: 130px;                          /* alto de la etiqueta: de el salen todas las medidas del circulo */
+    --margen: 8px;                          /* aire entre el circulo y el borde de la etiqueta */
+    --circulo: calc(var(--alto) - var(--margen) * 2);
 }
 .card {
+    position: relative; /* referencia para colocar el circulo */
+    background-color: var(--color-etiqueta);
+    transition: box-shadow 0.5s;
     width: 100%;
-    border: 1px solid var(--border-color);
     border-radius: 10px;
     display: flex;
-    justify-content: space-between;
+    align-items: center;
     text-align: left;
-    min-height: 130px;
-    gap:20px;
+    min-height: var(--alto);
+    padding-right: 20px;
+    /* hueco del circulo, para que los datos no se metan debajo */
+    padding-left: calc(var(--alto) + 20px);
+}
+.card:hover {
+    box-shadow: 3px 3px 3px var(--color-box-shadow);
 }
 .card-info {
-    width: 80%;
+    width: 100%;
+    min-width: 0;
     display: flex;
     align-items: center;
-    justify-content: space-around;
+    justify-content: space-between;
+    gap: 15px;
 }
 .info-item{
+    /* sin min-width: 0, para que no encoja por debajo de su palabra mas larga y el texto baje por palabras enteras */
     display: flex;
     flex-direction: column;
 }
+/* un correo no tiene espacios: es lo unico que se puede partir, y solo si no cabe entero */
+.email {
+    overflow-wrap: anywhere;
+}
+/* Foto redonda con un borde negro fino */
 .card img {
-    display: flex;
-    align-self: center;
-    margin: 10px;
-    border-radius: 10px;
-    width: 200px;
-    max-width: 100%;
-    height: 120px;
+    position: absolute;
+    top: 50%;
+    left: var(--margen);
+    transform: translateY(-50%);
+    width: var(--circulo);
+    height: var(--circulo);
+    border: 1px solid black;
+    border-radius: 50%;
     object-fit: cover;
     object-position: center;
+    transition: scale 0.4s;
+}
+/* al señalar la etiqueta la foto crece un 20% */
+.card:hover img {
+    scale: 1.2;
 }
 .buttons {
     display: flex;
@@ -41,17 +65,10 @@
     flex-shrink: 0;
 }
 
-.buttons button{
-    min-width: 110px;
-    min-height: 40px;
-    padding-block: 6px;
-    line-height: 1.2;
-    padding-inline: 12px;
-    font-size: 1rem;
-    white-space: normal; /* permite que el texto salte de linea en vez de salirse del boton */
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    transition: 0.5s;
+/* el resto del aspecto viene de .button en styles.css */
+.buttons button {
+    min-width: 120px;
+    white-space: nowrap; /* son palabras sueltas: nunca se parten */
 }
 .item-data{
     color: var(--text-grey);
@@ -60,80 +77,93 @@
     font-weight: 600;
 }
 
-/* las tarjetas tienen el estado como clase, lo uso para que en el historial las aceptadas tengan un color diferente que las rechazadas*/
-:host.accepted {
-    background-color: rgb(234, 247, 237);
-}
-:host.declined {
-    background-color: rgb(248, 229, 229);
-}
-
 @media (max-width:1200px) {
 
     :host {
+        --alto: 160px; /* los datos pasan a dos filas y la etiqueta es mas alta */
         display: block;
         width: 80%;
         align-self: center;
     }
 
-    .card {
-        width: 100%;
-    }
-
     .card-info {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        padding: 10px;
+        gap: 8px;
+        padding-block: 10px;
     }
 
     .buttons {
         grid-column: 1 / -1;
         flex-direction: row;
     }
+
+    /* en fila, Aceptar y Rechazar miden lo mismo */
+    .buttons button {
+        flex: 1 1 120px;
+        max-width: 160px;
+    }
 }
 
+/* El circulo ya no cabe bien a la izquierda: va arriba centrado y debajo la etiqueta con los datos.
+   El fondo pasa de .card a .card-info para que la foto quede fuera de la etiqueta */
 @media (max-width: 930px) {
+
+    :host {
+        --alto: 156px; /* foto de 140px */
+        width: 100%;
+    }
 
     .card {
         flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 0px;
-        padding: 10px;
+        min-height: 0;
+        padding: 0;
+        gap: 12px;
+        background-color: transparent;
     }
 
-    .card-info {
-        grid-template-columns: 1fr 1fr;
-        gap: 5px;
+    .card:hover {
+        box-shadow: none;
     }
-    
-    .buttons {
-        margin-top: 15px;
-        flex-direction: row;
+
+    .card:hover .card-info {
+        box-shadow: 3px 3px 3px var(--color-box-shadow);
     }
 
     .card img {
-        width: 250px;
-    }
-}
-
-@media (max-width: 420px) {
-
-    .buttons {
-        justify-self: center;
-        margin-top: 5px;
+        position: static;
+        transform: none;
     }
 
     .card-info {
-        padding: 10px 0px;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 15px 20px;
+        gap: 10px;
+        border-radius: 10px;
+        background-color: var(--color-etiqueta);
+        transition: box-shadow 0.5s;
     }
 
-    .info-item.buttons {
-        margin-top: 10px;
+    /* nombre del dato a la izquierda y su valor al lado, todos alineados en dos columnas */
+    .info-item:not(.buttons) {
+        display: grid;
+        grid-template-columns: 85px minmax(0, 1fr);
     }
 
     .buttons {
-        flex-direction: column;
+        margin-top: 10px;
+        flex-wrap: wrap;
     }
-    
+}
+
+/* Pantallas muy estrechas: cada valor pasa debajo de su nombre y dispone de todo el ancho */
+@media (max-width: 400px) {
+
+    .card-info {
+        padding-inline: 12px;
+    }
+
+    .info-item:not(.buttons) {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

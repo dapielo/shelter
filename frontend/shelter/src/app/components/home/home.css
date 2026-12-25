@@ -3,14 +3,42 @@
 .body {
     justify-self: center;
     margin: auto;
-    width: 80%;
+    width: min(88%, 1200px); /* tope de ancho: en pantallas grandes la foto y las tarjetas no se agrandan de mas */
     box-sizing: border-box;
 }
 .banner {
+    display: block;
     width: 100%;
+    aspect-ratio: 5 / 2; /* la proporcion de la foto: reserva su hueco y no se deforma */
+    object-fit: cover;
     animation: focus 1.2s ease-out both;
     border-radius: 10px;
 }
+/* Foto principal con la frase dentro */
+.hero {
+    position: relative; /* referencia para colocar la frase */
+    margin-top: 83px; /* el mismo hueco que habia cuando la frase estaba entre el titulo y la foto */
+    margin-bottom: 120px;
+}
+/* .hero delante para ganar a los margenes generales de h2 */
+.hero .hero-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: clamp(14px, 2.5vw, 28px) 20px 60px; /* el primer valor es la calle con el borde superior de la foto */
+    font-size: clamp(1.25rem, 3vw, 2.2rem);
+    font-weight: 400;
+    text-align: center;
+    color: white;
+    /* sombra que se desvanece hacia abajo: sin ella el blanco no se leeria sobre la pared clara */
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+    border-radius: 10px 10px 0 0;
+    animation: focus 1.2s ease-out both; /* entra a la vez que la foto */
+}
+
 h1 {
     /* fit-content: la caja (y su borde inferior) mide lo que el texto, max-width evita que pase del ancho disponible,
        y margin-inline auto la centra */
@@ -22,17 +50,18 @@ h1 {
     font-size: clamp(1.3rem, 8vw, 3rem);
     text-align: center;
     margin-top: 40px;
-    margin-bottom: 50px;
+    margin-bottom: 25px;
     border-bottom: 1px solid black;
 }
 h2{
-    margin-bottom: 40px;
+    margin-block: 0 30px;
     text-align: center;
     font-size: 1.5rem;
     font-weight: 100;
 }
 h3 {
     margin-top: 60px;
+    margin-bottom:0px;
     text-align: center;
     font-size: 1.5rem;
     font-weight: 100;
@@ -43,20 +72,19 @@ h3 {
     justify-content: space-between;
 }
 .filter{
-    margin-top: 50px;
+    margin-top: 100px;
     display: flex;
     justify-self: center;
     width: 100%;
-    padding: 30px;
-    gap: 30px;
+    padding: 20px; /* igual que la cuadricula de mascotas, para que queden alineadas */
+    gap: 20px;
     box-sizing: border-box;
 }
 .filter-catdog{
-    background-color: white;
+    background-color: var(--color-etiqueta);
     width: 50%;
-    border: 1px solid var(--color-outline);
     border-radius: 10px;
-    height: 300px;
+    aspect-ratio: 8 / 5; /* el alto acompaña al ancho */
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -81,16 +109,41 @@ h3 {
 
 @media (max-width: 900px) {
 
-    h1, h2, h3{
+    .body {
+        width: 94%;
+    }
+
+    h1, h2{
         margin: 20px;
+    }
+
+    h3{
+        margin-bottom: 10px;        
+    }
+
+    .hero {
+        margin-top: 67px;
     }
 
     .filter {
         margin-top: 0px;
+        padding: 10px;
+    }
+
+    .filter-catdog {
+        aspect-ratio: 1;
+    }
+
+    .catdog-title {
+        font-size: clamp(1rem, 3.5vw, 1.5rem);
+        margin-block: 12px;
     }
 }
 
+/* Mismo ancho que el <source> del home.html: la foto de movil es vertical */
+@media (max-width: 700px) {
 
-
-
-
+    .banner {
+        aspect-ratio: 3 / 2;
+    }
+}

@@ -59,11 +59,11 @@
         </div>
 
         <div class="form-buttons">
-            <button class="green" (click)="onSubmit()">Registrar</button>
+            <button class="button button-green" (click)="onSubmit()">Registrar</button>
             @if (existentPet()) {
-                <button class="red" (click)="deleteImage()">Eliminar imagen</button>
+                <button class="button button-red" (click)="deleteImage()">Eliminar imagen</button>
             }
-            <button class="blue" (click)="onReset()">Borrar Formulario</button>
+            <button class="button button-blue" (click)="onReset()">Borrar Formulario</button>
         </div>
 
     </form>

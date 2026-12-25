@@ -8,4 +8,21 @@
 
 main {
     flex: 1;
+    padding-bottom: 40px;
+}
+
+/* Panel claro sobre el fondo de dalmata para que los textos se lean bien. El pelaje queda a la vista por los lados */
+main, app-footer {
+    display: block;
+    margin-inline: clamp(10px, 7vw, 140px);
+    background-color: rgba(250, 250, 250, 0.8);
+}
+main {
+    margin-top: 20px;
+    padding-top: 1px; /* evita que el margen del primer titulo se salga del panel */
+    border-radius: 10px 10px 0 0;
+}
+app-footer {
+    margin-bottom: 20px;
+    border-radius: 0 0 10px 10px;
 }

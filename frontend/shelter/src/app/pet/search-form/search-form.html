@@ -5,7 +5,7 @@
     <form action="" [formGroup]="searchForm" (submit)="onSubmit()">
 
         <div class="form-item">
-            <label for=""province>Provincia:</label>
+            <label for="province">Provincia:</label>
             <select name="province" id="province" formControlName="province">
                 <option value="" selected>selecciona una provincia...</option>
                 @for (p of provinces ; track p.value) {
@@ -15,7 +15,7 @@
         </div>
 
         <div class="form-item">
-            <label for="species">Especie</label>
+            <label for="species">Especie:</label>
             <select name="species" id="species" formControlName="species">
                 <option value="" selected>selecciona una especie...</option>
                 @for (s of speciesList ; track s.value) {
@@ -38,7 +38,10 @@
     </form>
 
     <div class="buttons">
-        <button (click)="onSubmit()" class="button button-green">Buscar</button>
+        <button (click)="onSubmit()" class="button button-search" type="button">
+            <!-- mismo icono que la barra de arriba. alt vacio porque la palabra ya lo describe -->
+            <img class="search-icon" src="images/search.png" alt="">Buscar
+        </button>
     </div>
 
 </div>

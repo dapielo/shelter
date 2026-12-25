@@ -22,6 +22,7 @@
     --text-color: black;
     --color-background: #fafafa;
     --background-color: #fafafa;
+    --color-etiqueta: rgba(222, 222, 222, 0.55); /* gris tenue y translucido de tarjetas y recuadros */
     --color-shadow: rgb(158, 143, 117);
     --color-outline: rgb(146, 119, 101);
     --color-input-outline: rgb(110, 110, 110);
@@ -34,12 +35,14 @@
     --text-grey: rgb(62, 61, 61);
 
     /*Botones*/
-    --color-red:rgb(188, 105, 105);
-    --color-blue:rgb(98, 129, 157);
+    --radio-boton: 980px; /* lados totalmente redondeados (forma de pastilla) */
+    --color-boton-activo: #181818; /* fondo al pasar el cursor */
+    --led-verde: rgb(52, 199, 89);
+    --led-azul: rgb(10, 132, 255);
+    --led-rojo: rgb(255, 59, 48);
     --color-green-text:rgb(9, 124, 9);
     --color-red-text:rgb(156, 57, 57);
     --color-blue-text: rgb(53, 108, 157);
-    --color-green:rgb(117, 149, 117);
 }
 html {
     scrollbar-gutter: stable;
@@ -47,54 +50,134 @@ html {
 body{
     font-family: Arial, sans-serif;
     background-color: var(--background-color);
+    /* Pelaje de dalmata: la imagen encaja consigo misma por los cuatro lados, asi que se repite sin que se noten juntas */
+    background-image: url('/images/fondo-dalmata.webp');
+    background-size: 900px;
     color: var(--text-color);
 }
 *:focus {
     outline: 1px solid var(--color-focus);
 }
+/* Campos de toda la web: sin recuadro, solo una linea debajo, y se ve el fondo de la etiqueta que los contiene.
+   Los componentes solo ponen tamaños. El :where no suma prioridad, asi cualquier componente puede cambiarlos */
+input:not(:where([type=file], [type=checkbox], [type=radio])), select, textarea {
+    height: 30px;
+    padding: 0;
+    font-family: inherit;
+    font-size: 1rem;
+    color: inherit;
+    border: none;
+    border-bottom: 1px solid black;
+    border-radius: 0;
+    background-color: transparent;
+}
+select {
+    align-items: center; /* texto y flecha centrados dentro del desplegable */
+    cursor: pointer;
+}
+textarea {
+    resize: vertical; /* solo se puede estirar hacia abajo */
+}
+/* campo activo: la linea se marca un poco mas en lugar de salir un recuadro */
+input:not(:where([type=file], [type=checkbox], [type=radio])):focus, select:focus, textarea:focus {
+    outline: none;
+    box-shadow: 0 1px 0 black;
+}
+/* evita el fondo azulado que pone el navegador al rellenar datos guardados */
+input:autofill {
+    transition: background-color 99999s;
+}
+/* la lista que se abre si lleva fondo, para que las opciones se lean bien */
+select option {
+    background-color: rgb(238, 238, 238);
+    color: black;
+}
+/* Lista abierta de los desplegables: el azul de la opcion señalada lo pone el sistema y no se puede cambiar en un select normal.
+   base-select deja darle estilo a la lista. Los navegadores que no lo admiten siguen mostrando la lista normal */
+@supports (appearance: base-select) {
+    select,
+    select::picker(select) {
+        appearance: base-select;
+    }
+    select::picker(select) {
+        max-height: 320px; /* la lista de provincias es larga: se desplaza por dentro */
+        padding: 4px;
+        border: 1px solid rgb(200, 200, 200);
+        border-radius: 5px;
+        background-color: white;
+    }
+    select option {
+        padding: 4px 8px;
+        border-radius: 3px;
+        background-color: white;
+    }
+    /* opcion señalada, con el raton o con el teclado */
+    select option:hover,
+    select option:focus {
+        background-color: rgb(225, 225, 225);
+        color: black;
+        outline: none;
+    }
+}
+/* Botones. Al señalarlos se ponen casi negros y se enciende un punto dentro, junto al lateral izquierdo, como un led de aviso.
+   Cada variante (button-green, button-blue, button-red) solo elige el color de su led */
 .button {
+    --color-led: var(--led-verde);
+    position: relative; /* referencia para colocar el led */
+    /* texto siempre centrado a lo ancho y a lo alto */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     min-height: 40px; /* min-height en vez de height: si el texto pasa a dos lineas, el boton crece */
-    padding: 6px 0px;
-    line-height: 1.2;
     min-width: 120px;
-    padding-inline: 12px;
+    padding: 6px 20px;
+    line-height: 1.2;
     font-size: 1rem;
     white-space: normal; /* permite que el texto salte de linea en vez de salirse del boton */
-    border-radius: 5px;
-    border:1px solid var(--color-shadow);
-}
-.button-blue{
+    border-radius: var(--radio-boton);
+    border: 1px solid var(--color-shadow);
     background-color: var(--color-background);
-    color: var(--color-blue-text);
+    color: black;
+    cursor: pointer;
     transition: 0.6s;
 }
-.button-blue:hover {
-    cursor: pointer;
+.button-green {
+    --color-led: var(--led-verde);
+}
+.button-blue {
+    --color-led: var(--led-azul);
+}
+.button-red {
+    --color-led: var(--led-rojo);
+}
+/* el led, apagado hasta que se señala el boton */
+.button::before {
+    content: '';
+    /* pegado al lateral izquierdo y centrado en altura: siempre a la misma distancia del borde, mida lo que mida el texto */
+    position: absolute;
+    left: 8px;
+    top: calc(50% - 4px);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-led);
+    box-shadow: 0 0 6px var(--color-led); /* resplandor */
+    opacity: 0;
+    transform: scale(0);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+}
+.button:not(:disabled):hover, .button:focus-visible {
+    background-color: var(--color-boton-activo);
     color: white;
-    background-color: var(--color-blue); 
-    cursor: pointer;
 }
-.button-green{
-    background-color: var(--color-background);
-    color: var(--color-green-text);
-    transition: 0.6s;
+.button:not(:disabled):hover::before, .button:focus-visible::before {
+    opacity: 1;
+    transform: scale(1);
 }
-.button-green:hover {
-    cursor: pointer;
-    color: white;
-    background-color: var(--color-green); 
-    cursor: pointer;
-}
-.button-red{
-    background-color: var(--color-background);
-    color: var(--color-red-text);
-    transition: 0.6s;
-}
-.button-red:hover {
-    cursor: pointer;
-    color: white;
-    background-color: var(--color-red); 
-    cursor: pointer;
+.button:disabled {
+    cursor: default;
 }
 
 @keyframes focus {

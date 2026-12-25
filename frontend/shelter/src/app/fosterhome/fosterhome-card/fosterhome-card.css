@@ -1,6 +1,5 @@
 .card{
     margin-inline: auto;
-    border: 1px solid var(--color-outline);
     border-radius: 10px;
     padding:20px;
     justify-self: center;
@@ -23,11 +22,10 @@
 .item-pet {
     width: 80%;
     border-radius: 10px; /*Sino al elevarse se ve un pico en las esquinas por la sobra*/
-    transition: transform 0.5s, box-shadow 0.5s;
+    transition: transform 0.5s;
 }
 .item-pet:hover{
     transform: translate(-5px,-5px);
-    box-shadow: 3px 3px 3px var(--color-box-shadow);
 }
 /* El <a> que envuelve la tarjeta: bloque, y sin el azul/subrayado de los enlaces */
 .pet-link {
@@ -45,10 +43,10 @@
 }
 .item-buttons button, .body-buttons button {
     min-height: 40px;
-    padding: 6px 12px;
+    padding: 6px 20px;
     line-height: 1.2;
     min-width: 100px;
-    border-radius: 5px;
+    border-radius: var(--radio-boton);
     border:1px solid var(--color-shadow);
 }
 .card-buttons {
@@ -58,10 +56,10 @@
 }
 .card-buttons button, .body-buttons button {
     min-height: 40px;
-    padding: 6px 12px;
+    padding: 6px 20px;
     line-height: 1.2;
     min-width: 120px;
-    border-radius: 5px;
+    border-radius: var(--radio-boton);
     border:1px solid var(--color-shadow);
 }
 
@@ -84,7 +82,7 @@
     }
 
     .item-pet {
-        width: 70%;
+        width: 100%;
     }
 
     .card-item{
@@ -110,8 +108,11 @@
 
 @media (max-width: 500px) {
 
-    .petcard {
-        width: 100%;
+    /* todo el ancho para los datos, sin margenes laterales grandes */
+    .card {
+        box-sizing: border-box;
+        width: auto;
+        margin-inline: 5px;
+        padding-inline: 10px;
     }
 }
-

@@ -4,11 +4,11 @@ h1 {
     margin-bottom: 0px;
 }
 .form {
+    background-color: var(--color-etiqueta);
     margin-inline: auto;
     padding: 30px 60px;
     width: 100%;
     max-width: 800px;
-    border: 1px solid var(--color-shadow);
     border-radius: 10px;
 }
 .form-row {
@@ -32,10 +32,7 @@ h1 {
     font-size: 1.2rem;
 }
 .form input {
-    height: 25px;
     width: 100%;
-    border: 1px solid var(--color-shadow);
-    border-radius: 5px;
 }
 .buttons {
     margin-inline: auto;

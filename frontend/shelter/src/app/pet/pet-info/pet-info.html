@@ -42,7 +42,7 @@
 @if (!isOwner() && petFormatted().status === 'AVAILABLE') {
 
     <div class="body-buttons">
-        <button (click)="initiateAdoption()" [disabled]="sendingAdoption()">
+        <button class="button button-green" (click)="initiateAdoption()" [disabled]="sendingAdoption()">
             {{ sendingAdoption() ? 'Enviando solicitud...' : 'Solicitar adopcion' }}
         </button>
     </div>

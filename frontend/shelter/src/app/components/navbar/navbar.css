@@ -1,5 +1,4 @@
 :host {
-    /* --color-nav-hover: rgb(249, 240, 218); */
     --color-nav-hover: rgb(86, 86, 86);
     --gris: rgb(64, 64, 64);
     /* --color-nav: rgb(255, 255, 255); */
@@ -34,20 +33,22 @@
 .navbar-bar{
     display: flex;
     justify-content: center;
-    height: 100%;
-    gap: 10px
+    align-items: center;
+    gap: 10px;
 }
+/* Misma forma que los botones de la web, con los colores propios de la barra */
 .navbar-bar a {
     display: flex;
     align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 6px 20px;
+    line-height: 1.2;
     text-decoration: none;
     color: var(--color-text);
-    margin: 7px 0px;
-    padding: 0px 20px;
     border: 1px solid transparent;
-    border-radius: 10px;
+    border-radius: var(--radio-boton);
     transition: 500ms;
-
 }
 .navbar-bar a:hover {
     background-color: var(--color-nav-hover);
@@ -65,20 +66,24 @@
     margin-right: 40px;
     width: 200px;
 }
+/* Iconos: redondos, a juego con la forma de los botones */
 .icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 5px;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    padding: 7px;
     border: none;
-    border-radius: 5px;
+    border-radius: 50%;
     background-color: transparent;
     cursor: pointer;
     transition: background-color 500ms;
 }
 .icon img {
-    height: 30px;
-    width: 30px;
+    height: 100%;
+    width: 100%;
     /* Convierte el icono en blanco */
     filter: brightness(0) invert(1);
     transition: filter 500ms;
@@ -120,16 +125,20 @@
     }
 }
 
-@media (max-width:850px) {
-    
+/* botones mas juntos para que quepan todos en la barra */
+@media (max-width:1000px) {
+
+    .navbar-bar {
+        gap: 6px;
+    }
+
     .navbar-bar a {
-        margin: 0px 5px;
-        padding: 0px;
-        font-size: 1rem;
+        padding-inline: 16px;
     }
 }
 
-@media (max-width:650px) {
+/* ya no caben en fila: menu desplegable */
+@media (max-width:850px) {
     :host {
         position: static;
     }
@@ -157,14 +166,19 @@
         order: 3;
         flex-basis: 100%;
         flex-direction: column;
+        gap: 10px;
         overflow: hidden;
         max-height: 0;
         transition: max-height 0.3s ease;
     }
 
+    .navbar-bar a {
+        width: 200px;
+    }
+
     .navbar-bar.open {
         max-height: 400px;          /* más alto que el contenido real: abierto */
-        width: 50%;
+        padding-block: 10px;
     }
 
     .user-bar {

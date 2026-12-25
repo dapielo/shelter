@@ -1,6 +1,6 @@
 :host{
     font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-    --color-backgroun: #fafafa;
+    --color-backgroun: var(--color-etiqueta);
 }
 .pet-image{
     display: flex;
@@ -23,7 +23,6 @@
     font-size: 3rem;
 }
 .pet-info{
-    border: 1px solid var(--color-shadow);
     padding: 20px;
     border-radius: 10px;
     box-sizing: border-box;
@@ -63,7 +62,6 @@
     display: flex;
     flex-direction: column;
     justify-self: center;
-    border: 1px solid var(--color-shadow);
     border-radius: 10px;
     font-size: 1.2rem;
     background-color: var(--color-backgroun);
@@ -83,7 +81,7 @@
     width: 200px;
     height: 60px;
     border: 1px solid var(--color-shadow);
-    border-radius: 10px;
+    border-radius: var(--radio-boton);
     background-color: var(--color-button-accent);
 }
 .adoption-button:hover {
@@ -94,19 +92,8 @@
     justify-content: center;
 }
 .body-buttons button {
-    font-size: 1rem;
     height: 60px;
     width: 200px;
-    border-radius: 5px;
-    border:1px solid var(--color-shadow);
-    color: var(--color-green-text);
-    background-color: var(--color-background);
-    transition: 0.5s;
-}
-.body-buttons button:hover{
-    background-color: var(--color-green);
-    color: white;
-    cursor: pointer;
 }
 #map {
     max-width: 800px;
