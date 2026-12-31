@@ -144,6 +144,15 @@ h3 {
 @media (max-width: 700px) {
 
     .banner {
-        aspect-ratio: 3 / 2;
+        aspect-ratio: 3/2;
+    }
+
+    /* En movil la frase va en la parte de abajo de la foto */
+    .hero .hero-text {
+        top: auto;
+        bottom: 0;
+        padding: 60px 20px clamp(14px, 2.5vw, 28px);
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent); /* la sombra se desvanece hacia arriba */
+        border-radius: 0 0 10px 10px;
     }
 }

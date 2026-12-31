@@ -38,7 +38,7 @@
    y su largo es el width de .card-info */
 .card-info > div {
     padding-bottom: 4px;
-    border-bottom: 1px solid rgb(150, 150, 150); /* gris suave, pero visible sobre el fondo de la etiqueta */
+    border-bottom: 1px solid rgb(193, 193, 193); /* gris suave, pero visible sobre el fondo de la etiqueta */
 }
 /* Hueco redondo de la foto */
 .card-image {
